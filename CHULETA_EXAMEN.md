@@ -1,5 +1,3 @@
-# CHULETA DEL EXAMEN DJANGO (ACTUALIZADA)
-
 Guía práctica para adaptar la plantilla del proyecto al enunciado, preparar la base de datos, hacer el CRUD, añadir relaciones, validaciones y búsquedas, probar y entregar.
 
 > **Idea principal:** el ZIP ya contiene un proyecto Django (`config`) y una aplicación de ejemplo (`principal`) con un CRUD de `Elemento`. No empieces desde cero. Reutiliza lo que funciona y cambia solo lo que pida el enunciado.
