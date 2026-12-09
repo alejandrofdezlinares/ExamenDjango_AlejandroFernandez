@@ -8,8 +8,8 @@ Usa este índice para ir directamente al apartado que necesitas. **La chuleta or
 
 1. [Orden de trabajo en el examen](#1-orden-de-trabajo-en-el-examen)
 2. [Preparar el proyecto y el entorno](#2-preparar-el-proyecto-y-el-entorno)
-   - [Abrir la carpeta y activar el entorno](#21-abrir-la-carpeta-correcta)
-   - [No crear otro proyecto](#23-no-crear-otro-proyecto-innecesariamente)
+   - [Abrir la carpeta y activar el entorno](#22-abrir-la-carpeta-correcta)
+   - [No crear otro proyecto](#24-no-crear-otro-proyecto-innecesariamente)
 3. [Entender proyecto, aplicación y modelo](#3-entender-los-nombres-proyecto-aplicación-y-modelo)
 4. [Cambiar el nombre de la aplicación](#4-si-hay-que-cambiar-el-nombre-de-la-aplicación)
 5. [Leer el enunciado](#5-leer-el-enunciado-antes-de-programar)
@@ -19,28 +19,29 @@ Usa este índice para ir directamente al apartado que necesitas. **La chuleta or
    - [ManyToMany normal o con through](#72-manytomanyfield-muchos-a-muchos-nm)
    - [OneToOneField: uno a uno](#73-onetoonefield-uno-a-uno-11)
    - [on_delete y cómo elegir la relación](#74-on_delete)
-8. [Validaciones: dónde y cómo hacerlas](#8-validaciones-qué-poner-y-dónde)
-   - [Validadores de campos y clean()](#82-validadores-de-un-campo-en-modelspy)
-   - [Validaciones en formularios](#84-validar-en-formspy-un-campo)
-   - [Cuándo se ejecutan](#87-cuándo-se-ejecutan-estas-validaciones)
-9. [Formularios: forms.py](#9-formularios-formspy)
-10. [Vistas: views.py](#10-vistas-viewspy)
-    - [Plantilla CRUD](#101-plantilla-crud)
-    - [Qué hace cada parte](#102-qué-significa-cada-parte)
-    - [Mostrar relaciones en vistas y HTML](#103-mostrar-relaciones-en-las-vistas-y-en-html)
-11. [Búsqueda avanzada y filtros combinados](#11-búsqueda-avanzada)
-12. [URLs](#12-urls)
-13. [Plantillas HTML](#13-plantillas-html)
-14. [Administrador de Django](#14-administrador-de-django)
-15. [Base de datos y migraciones](#15-base-de-datos-y-migraciones)
-16. [Fixtures: cargar y exportar datos](#16-fixtures-cargar-y-exportar-datos)
-17. [Arrancar y probar el proyecto](#17-arrancar-y-probar)
-18. [Git y entrega](#18-git-y-entrega)
-19. [Modificar y eliminar productos](#19-requisito-específico-modificar-y-eliminar-productos)
-20. [Archivo .gitignore](#20-archivo-gitignore)
-21. [Git Flow: ramas feature](#21-git-flow-ramas-feature)
-22. [Chuleta rápida de comandos](#22-chuleta-rápida-de-comandos)
-23. [Recordatorios para no perder tiempo](#23-recordatorios-para-no-perder-tiempo)
+8. [Adaptación de la plantilla base al enunciado](#8-adaptacion-de-la-plantilla-base-al-enunciado)
+9. [Validaciones: dónde y cómo hacerlas](#9-validaciones-qué-poner-y-dónde)
+   - [Validadores de campos y clean()](#92-validadores-de-un-campo-en-modelspy)
+   - [Validaciones en formularios](#94-validar-en-formspy-un-campo)
+   - [Cuándo se ejecutan](#97-cuándo-se-ejecutan-estas-validaciones)
+10. [Formularios: forms.py](#10-formularios-formspy)
+11. [Vistas: views.py](#11-vistas-viewspy)
+    - [Plantilla CRUD](#111-plantilla-crud)
+    - [Qué hace cada parte](#112-qué-significa-cada-parte)
+    - [Mostrar relaciones en vistas y HTML](#113-mostrar-relaciones-en-las-vistas-y-en-html)
+12. [Búsqueda avanzada y filtros combinados](#12-búsqueda-avanzada)
+13. [URLs](#13-urls)
+14. [Plantillas HTML](#14-plantillas-html)
+15. [Administrador de Django](#15-administrador-de-django)
+16. [Base de datos y migraciones](#16-base-de-datos-y-migraciones)
+17. [Fixtures: cargar y exportar datos](#17-fixtures-cargar-y-exportar-datos)
+18. [Arrancar y probar el proyecto](#18-arrancar-y-probar)
+19. [Git y entrega](#19-git-y-entrega)
+20. [Modificar y eliminar productos](#20-requisito-específico-modificar-y-eliminar-productos)
+21. [Archivo .gitignore](#21-archivo-gitignore)
+22. [Git Flow: ramas feature](#22-git-flow-ramas-feature)
+23. [Chuleta rápida de comandos](#23-chuleta-rápida-de-comandos)
+24. [Recordatorios para no perder tiempo](#24-recordatorios-para-no-perder-tiempo)
 
 ---
 
@@ -56,14 +57,12 @@ Sigue este orden para no olvidarte de nada:
 6. Revisar `settings.py`, `apps.py` y las URLs si cambia el nombre de la aplicación.
 7. Hacer los modelos y las relaciones en `models.py` (sin duplicar los modelos que proporciona la profesora).
 8. Añadir las validaciones donde las pidan.
-9. Crear/aplicar migraciones.
-10. Adaptar `forms.py` para Promoción y, si hace falta, Producto.
-11. Adaptar `views.py`: CRUD completo de Promoción, modificación/eliminación de Producto y filtros.
-12. Revisar `urls.py` de la aplicación y `config/urls.py`.
-13. Adaptar las plantillas HTML y colocar los enlaces/botones para cada operación.
-14. Cargar fixture si lo piden.
-15. Probar todo en el navegador.
-16. Guardar los cambios en ramas `feature`, fusionarlas en `main` y subirlas a GitHub.
+9. Adaptar la plantilla antigua de `Elemento` al nuevo modelo, siguiendo el apartado 8: `admin.py`, `forms.py`, `views.py`, `urls.py` y HTML.
+10. Crear/aplicar migraciones cuando el código ya pueda cargarse.
+11. Revisar filtros y relaciones en vistas y plantillas.
+12. Cargar fixture si lo piden.
+13. Probar todo en el navegador.
+14. Guardar los cambios en ramas `feature`, fusionarlas en `main` y subirlas a GitHub.
 
 **No cambies el nombre de la aplicación si el enunciado solo pide cambiar `Elemento` por otro modelo.** El modelo y la aplicación son cosas distintas.
 
@@ -678,7 +677,369 @@ class Perfil(models.Model):
 
 **No dupliques la relación:** una `ForeignKey` o `OneToOneField` se declara una vez. `ManyToManyField` también se declara una vez.
 
-# 8. VALIDACIONES: QUÉ PONER Y DÓNDE
+# 8. ADAPTACIÓN DE LA PLANTILLA BASE AL ENUNCIADO
+
+**Este apartado se hace después de tener los modelos, las relaciones y las validaciones.** La plantilla trae un CRUD genérico de `Elemento`. En el examen la profesora puede pedir otro modelo y darte los otros dos modelos relacionados. No empieces desde cero: adapta la plantilla archivo por archivo.
+
+## 8.1. Identifica qué cambia y qué se conserva
+
+Ejemplo de la plantilla:
+- Aplicación: `principal`.
+- Modelo de ejemplo: `Elemento`.
+- Formularios: `ElementoForm` y `BusquedaForm`.
+- Vistas: `listar`, `crear`, `editar`, `eliminar`.
+- Plantillas: `listar.html`, `formulario.html`, `eliminar.html`, además de `base.html`, `header.html` y `footer.html`.
+
+Ejemplo de enunciado nuevo:
+- Modelo del CRUD principal: `Promocion` (o `Campania`, `Taller`, etc., según el enunciado).
+- Modelos que proporciona la profesora: por ejemplo `Producto` y `Categoria`.
+- Relaciones: las que indiquen los modelos entregados y el enunciado.
+- Puede pedir operaciones adicionales sobre los modelos relacionados, por ejemplo modificar y eliminar `Producto`.
+
+**No confundas el nombre de la aplicación con el nombre del modelo.** Si la aplicación sigue llamándose `principal`, conserva `principal` en `INSTALLED_APPS`, `include()` y rutas de plantillas. Cambiar `Elemento` por `Promocion` NO significa renombrar la aplicación.
+
+## 8.2. Apunta los nombres exactos de los modelos y campos
+
+Abre `models.py` y apunta los nombres reales. Copia exactamente mayúsculas, minúsculas y guiones bajos.
+
+| Plantilla antigua | Modelo nuevo de ejemplo |
+|---|---|
+| `Elemento` | `Campania` o `Promocion` |
+| `ElementoForm` | `CampaniaForm` o `PromocionForm` |
+| `elementos` | `campanias` o `promociones` |
+| `elemento` | `campania` o `promocion` |
+| `fecha` | `fecha_inicio` y/o `fecha_fin`, si esos son los campos reales |
+| `activo` | `activa`, `disponible` u otro nombre real |
+
+**No inventes ni supongas nombres.** En el error de práctica, `Campania` tenía `fecha_inicio`, `fecha_fin` y `activa`; por eso `fecha` y `activo` daban `FieldError`. El formulario debe utilizar los nombres que aparecen en `models.py`.
+
+## 8.3. Busca todas las referencias al modelo antiguo
+
+En VS Code pulsa **Ctrl + Shift + F** y busca `Elemento`. Revisa todos los resultados uno por uno. No hagas un reemplazo global sin comprobar qué significa cada coincidencia.
+
+Revisa:
+- `admin.py`: importaciones y registros.
+- `forms.py`: modelo del `ModelForm` y nombres de `fields`.
+- `views.py`: importaciones, consultas, formularios, variables y contexto.
+- `urls.py`: nombres de vistas si los cambiaste.
+- Plantillas HTML: variables, campos mostrados y textos visibles.
+
+Si encuentras `from .models import Elemento` después de haber eliminado ese modelo, cámbialo por los modelos existentes. Por ejemplo:
+
+```python
+from .models import Promocion, Producto, Categoria
+```
+
+Importa solo los modelos que ese archivo utiliza. Si el enunciado llama al modelo principal `Campania`, utiliza `Campania`, no `Promocion`.
+
+## 8.4. Adapta `admin.py`
+
+Si todavía importa el modelo antiguo, Django no podrá arrancar. Registra los modelos actuales:
+
+```python
+from django.contrib import admin
+from .models import Promocion, Producto, Categoria
+
+admin.site.register(Promocion)
+admin.site.register(Producto)
+admin.site.register(Categoria)
+```
+
+Cambia los nombres por los modelos reales. No registres `Elemento` si ya no existe.
+
+## 8.5. Adapta `forms.py`
+
+### A) Cambiar el ModelForm del CRUD principal
+
+El `Meta.model` debe apuntar al modelo nuevo y `fields` debe contener campos que existan en ese modelo:
+
+```python
+from django import forms
+from .models import Promocion
+
+class PromocionForm(forms.ModelForm):
+    class Meta:
+        model = Promocion
+        fields = [
+            'nombre', 'descripcion', 'descuento',
+            'fecha_inicio', 'fecha_fin', 'activa'
+        ]
+```
+
+Es una lista de ejemplo: conserva solo los campos reales y editables. Si el modelo tiene `activo` y no `activa`, escribe `activo`. Si no tiene fechas, no pongas fechas.
+
+**Error que debes evitar:** no dejes `fields = ['nombre', 'fecha', 'activo']` si en `models.py` los campos se llaman `fecha_inicio`, `fecha_fin` y `activa`. Django lanza `FieldError: Unknown field(s)` y no puede arrancar.
+
+### B) Mantener o adaptar `BusquedaForm`
+
+El formulario de búsqueda es un `forms.Form` independiente: sus nombres no tienen que ser campos del modelo. Por ejemplo, `fecha_desde` y `fecha_hasta` pueden ser nombres de filtros aunque el modelo tenga `fecha_inicio` y `fecha_fin`.
+
+```python
+class BusquedaForm(forms.Form):
+    texto = forms.CharField(required=False)
+    fecha_desde = forms.DateField(required=False,
+        widget=forms.DateInput(attrs={'type': 'date'}))
+    fecha_hasta = forms.DateField(required=False,
+        widget=forms.DateInput(attrs={'type': 'date'}))
+    descuento_min = forms.IntegerField(required=False)
+    descuento_max = forms.IntegerField(required=False)
+```
+
+Añade o quita campos según el enunciado. No pongas filtros que no se solicitan.
+
+### C) Formulario de un modelo relacionado
+
+Si también pide modificar `Producto`, crea otro `ModelForm`:
+
+```python
+from .models import Producto
+
+class ProductoForm(forms.ModelForm):
+    class Meta:
+        model = Producto
+        fields = '__all__'  # o una lista con los campos que se pueden modificar
+```
+
+No crees este formulario si no se necesita para las operaciones que pide el enunciado.
+
+## 8.6. Adapta `views.py`
+
+Hazlo en este orden:
+1. Cambia el import del modelo antiguo por el modelo principal y los relacionados que utilices.
+2. Cambia `ElementoForm` por el formulario nuevo.
+3. En `listar()`, cambia `Elemento.objects.all()` por `Promocion.objects.all()` (o el modelo principal real).
+4. Adapta los filtros a campos existentes y al enunciado.
+5. En `crear()` y `editar()`, utiliza el formulario nuevo.
+6. En `eliminar()`, recupera y elimina el modelo correcto.
+7. Si piden modificar/eliminar Producto, añade esas vistas por separado.
+
+Ejemplo de imports:
+
+```python
+from django.shortcuts import render, redirect, get_object_or_404
+from django.db.models import Q
+from .models import Promocion, Producto
+from .forms import PromocionForm, BusquedaForm, ProductoForm
+```
+
+Ejemplo de CRUD principal (adapta nombres de plantilla, variables y rutas):
+
+```python
+def listar(request):
+    promociones = Promocion.objects.all()
+    formulario = BusquedaForm(request.GET or None)
+    if formulario.is_valid():
+        datos = formulario.cleaned_data
+        # Añade aquí los filtros solicitados.
+    return render(request, 'principal/listar.html', {
+        'promociones': promociones,
+        'formulario_busqueda': formulario
+    })
+
+def crear(request):
+    formulario = PromocionForm(request.POST or None)
+    if request.method == 'POST' and formulario.is_valid():
+        formulario.save()
+        return redirect('listar')
+    return render(request, 'principal/formulario.html', {'formulario': formulario})
+
+def editar(request, id):
+    promocion = get_object_or_404(Promocion, id=id)
+    formulario = PromocionForm(request.POST or None, instance=promocion)
+    if request.method == 'POST' and formulario.is_valid():
+        formulario.save()
+        return redirect('listar')
+    return render(request, 'principal/formulario.html', {'formulario': formulario})
+
+def eliminar(request, id):
+    promocion = get_object_or_404(Promocion, id=id)
+    if request.method == 'POST':
+        promocion.delete()
+        return redirect('listar')
+    return render(request, 'principal/eliminar.html', {'elemento': promocion})
+```
+
+Puedes conservar los nombres de las funciones `listar`, `crear`, `editar` y `eliminar` aunque el modelo cambie. Lo importante es que consultas y formularios apunten al modelo nuevo. Si pasas `'promociones': promociones` desde la vista, el HTML debe recorrer `promociones`, no `elementos`.
+
+## 8.7. Adapta la búsqueda avanzada
+
+Primero relaciona cada criterio del enunciado con el campo real del modelo. Ejemplo: texto en nombre o descripción, fechas y descuento mínimo/máximo:
+
+```python
+if datos.get('texto'):
+    promociones = promociones.filter(
+        Q(nombre__icontains=datos['texto']) |
+        Q(descripcion__icontains=datos['texto'])
+    )
+
+if datos.get('fecha_desde'):
+    promociones = promociones.filter(fecha_fin__gte=datos['fecha_desde'])
+
+if datos.get('fecha_hasta'):
+    promociones = promociones.filter(fecha_inicio__lte=datos['fecha_hasta'])
+
+if datos.get('descuento_min') is not None:
+    promociones = promociones.filter(descuento__gte=datos['descuento_min'])
+
+if datos.get('descuento_max') is not None:
+    promociones = promociones.filter(descuento__lte=datos['descuento_max'])
+```
+
+En este ejemplo las fechas buscan promociones cuyo periodo **se solapa** con el intervalo elegido: la fecha final de la promoción es igual o posterior al inicio buscado, y la fecha inicial es igual o anterior al final buscado. Si el enunciado pide otro significado (por ejemplo, que la fecha de inicio esté dentro del intervalo), cambia campos y operadores según lo que pida.
+
+- `icontains`: texto parcial sin distinguir mayúsculas/minúsculas.
+- `Q(...) | Q(...)`: buscar en un campo O en otro.
+- `gte`: mayor o igual; `lte`: menor o igual.
+- Para un rango numérico usa `is not None` si el valor `0` es válido.
+- Cada `.filter()` adicional se combina con AND.
+
+## 8.8. Adapta `urls.py`
+
+Comprueba que cada ruta apunta a la función correcta:
+
+```python
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.listar, name='listar'),
+    path('crear/', views.crear, name='crear'),
+    path('editar/<int:id>/', views.editar, name='editar'),
+    path('eliminar/<int:id>/', views.eliminar, name='eliminar'),
+]
+```
+
+Si piden modificar y eliminar Producto, añade las rutas y vistas correspondientes:
+
+```python
+path('producto/editar/<int:id>/', views.editar_producto, name='editar_producto'),
+path('producto/eliminar/<int:id>/', views.eliminar_producto, name='eliminar_producto'),
+```
+
+En `config/urls.py` conserva `include('principal.urls')` si la aplicación sigue llamándose `principal`. Solo cámbialo si de verdad has renombrado la aplicación.
+
+## 8.9. Adapta las plantillas HTML
+
+La plantilla puede funcionar técnicamente y seguir mostrando textos antiguos. Si el navegador muestra «Listado de elementos», «Leer registros» o «Crear registro», son textos que siguen escritos en los HTML, no un error de Django.
+
+### A) Cabecera (`header.html` o `base.html`)
+
+Cambia textos y enlaces antiguos por los del enunciado:
+
+```django
+<a href="{% url 'listar' %}">Ver promociones</a>
+<a href="{% url 'crear' %}">Crear promoción</a>
+```
+
+### B) `listar.html`
+
+Cambia el título y el bucle para que coincidan con el contexto que envía `views.py`:
+
+```django
+<h1>Listado de promociones</h1>
+{% for promocion in promociones %}
+    <h2>{{ promocion.nombre }}</h2>
+    <p>{{ promocion.descripcion }}</p>
+    <a href="{% url 'editar' promocion.id %}">Editar</a>
+    <a href="{% url 'eliminar' promocion.id %}">Eliminar</a>
+{% empty %}
+    <p>No hay promociones.</p>
+{% endfor %}
+```
+
+Si la vista envía `{'campanias': campanias}`, utiliza `{% for campania in campanias %}`. La clave del contexto y la variable recorrida deben coincidir.
+
+### C) Formulario de búsqueda
+
+Si la vista envía `formulario_busqueda`, utiliza el mismo nombre en HTML:
+
+```django
+<form method="get">
+    {{ formulario_busqueda.as_p }}
+    <button type="submit">Buscar</button>
+    <a href="{% url 'listar' %}">Limpiar</a>
+</form>
+```
+
+### D) `formulario.html` y `eliminar.html`
+
+Normalmente puedes reutilizarlos. Comprueba que usan las variables que envía la vista (`formulario` y el objeto correspondiente) y que incluyen `{% csrf_token %}` en formularios POST.
+
+### E) `base.html`, `header.html` y `footer.html`
+
+Conserva la herencia y los bloques que ya funcionan. Cambia títulos, enlaces y textos antiguos que deban adaptarse. No rehagas el CSS si la página ya se ve correctamente.
+
+## 8.10. Comprueba las relaciones en formularios y listados
+
+- Si el `ModelForm` incluye una `ForeignKey`, Django genera un selector para elegir el objeto relacionado.
+- Si incluye un `ManyToManyField`, Django genera un control para seleccionar varios objetos.
+- Para mostrar una `ForeignKey`: `{{ promocion.categoria.nombre }}` (usa el nombre real de la relación y del campo relacionado).
+- Para recorrer un `ManyToManyField`: `{% for producto in promocion.productos.all %} ... {% endfor %}`.
+- Si la relación usa `through` con campos adicionales, consulta el modelo intermedio para mostrar esos datos.
+
+## 8.11. Errores típicos que ya han aparecido
+
+| Error o síntoma | Archivo que debes revisar | Causa / solución |
+|---|---|---|
+| `ImportError: cannot import name 'Elemento'` | `admin.py`, `views.py`, `forms.py` | Se importa un modelo que ya no existe. Cambia el import por los modelos actuales. |
+| `FieldError: Unknown field(s) (fecha, activo)` | `forms.py` | `Meta.fields` contiene nombres que no están en el modelo. Usa los nombres exactos de `models.py`. |
+| Página muestra «Listado de elementos» | `listar.html` | El título sigue escrito literalmente en la plantilla. Cambia el texto. |
+| Menú muestra «Leer registros` / `Crear registro» | `header.html` o `base.html` | Cambia las etiquetas y enlaces visibles. |
+| No aparecen registros | `views.py`, fixture/base de datos | Comprueba que consultas el modelo correcto y que hay datos cargados. |
+| `TemplateDoesNotExist` | `render()` y carpeta `templates/` | La ruta del `render()` debe coincidir con la ubicación real del HTML. |
+| `NoReverseMatch` | `urls.py` y `{% url %}` / `redirect()` | El nombre de ruta no coincide o falta un argumento como `id`. |
+| `NameError` por variable antigua | `views.py` | Cambiaste el nombre de una variable, pero queda algún uso antiguo. |
+| No se muestran productos relacionados | `models.py`, `views.py`, HTML | Comprueba el nombre de la relación y recórrela con `.all` en ManyToMany. |
+
+La terminal puede mostrar el primer error y detenerse ahí. Corrige ese error, vuelve a ejecutar `check` y continúa con el siguiente. No arregles archivos a ciegas.
+
+## 8.12. Orden correcto para comprobar y ejecutar migraciones
+
+Hazlo después de adaptar imports, formularios, vistas y URLs lo suficiente para que Django pueda cargar el proyecto:
+
+```powershell
+python manage.py check
+python manage.py makemigrations
+python manage.py migrate
+python manage.py check
+```
+
+Si aparece un error de importación o de campos desconocidos, corrige primero el archivo indicado. `makemigrations` y `migrate` no arreglan imports incorrectos ni campos mal escritos.
+
+### Si has creado el entorno virtual de nuevo
+
+Un entorno recién creado no contiene Django. Actívalo e instala las dependencias:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+No ejecutes `python manage.py ...` hasta que Django esté instalado en ese entorno.
+
+## 8.13. Checklist de adaptación para el examen
+
+- [ ] He identificado el modelo con CRUD completo y los modelos que proporciona la profesora.
+- [ ] He copiado los nombres exactos de modelos, campos y relaciones desde `models.py`.
+- [ ] No he renombrado `principal` si solo ha cambiado el modelo.
+- [ ] He buscado `Elemento` con Ctrl + Shift + F y revisado los resultados.
+- [ ] He actualizado imports y registros de `admin.py`.
+- [ ] `ModelForm.Meta.model` apunta al modelo nuevo.
+- [ ] Todos los nombres de `Meta.fields` existen realmente en el modelo.
+- [ ] `BusquedaForm` contiene solo los criterios solicitados.
+- [ ] `views.py` consulta el modelo correcto y pasa variables coherentes al HTML.
+- [ ] Los filtros usan campos y operadores que corresponden al enunciado.
+- [ ] `urls.py` apunta a las vistas correctas y los nombres coinciden con `redirect()` y `{% url %}`.
+- [ ] Los HTML ya no muestran textos antiguos si deben cambiarse.
+- [ ] Las variables del contexto coinciden con los nombres usados en los bucles HTML.
+- [ ] He comprobado las relaciones en formularios y listados.
+- [ ] `python manage.py check` no muestra errores.
+- [ ] He ejecutado `makemigrations` y `migrate` después de cambiar modelos.
+- [ ] He arrancado el servidor y probado crear, listar, editar, eliminar y buscar.
+
+**Regla final:** adapta en este orden: `admin.py` → `forms.py` → `views.py` → `urls.py` → plantillas HTML → comprobación y migraciones. Si un error nombra un archivo y una línea, empieza por ahí. No cambies cosas que ya funcionan y no borres migraciones o `db.sqlite3` para ocultar un error.
+
+# 9. VALIDACIONES: QUÉ PONER Y DÓNDE
 
 **Antes de programar:** subraya en el enunciado qué dato hay que validar y si la profesora especifica dónde hacerlo.
 
@@ -687,7 +1048,7 @@ class Perfil(models.Model):
 - **Regla que pide expresamente en el formulario**: `clean_campo()` o `clean()` en `forms.py`.
 - **No dupliques la misma validación** en modelo y formulario salvo que el enunciado lo pida.
 
-## 8.1. Validaciones que ya ofrecen los campos
+## 9.1. Validaciones que ya ofrecen los campos
 
 | Necesidad | Cómo se hace | Qué consigue |
 |---|---|---|
@@ -712,7 +1073,7 @@ email = models.EmailField(unique=True)  # formato de correo y sin duplicados
 activo = models.BooleanField(default=True)  # casilla marcada por defecto
 ```
 
-## 8.2. Validadores de un campo en `models.py`
+## 9.2. Validadores de un campo en `models.py`
 
 Importa los validadores que necesites:
 
@@ -763,7 +1124,7 @@ codigo = models.CharField(
 
 Otros validadores disponibles: `EmailValidator`, `URLValidator`, `MinValueValidator`, `MaxValueValidator`, `MinLengthValidator`, `MaxLengthValidator` y `RegexValidator`. Usa solo los que correspondan al enunciado.
 
-## 8.3. Validar varios campos del modelo con `clean()`
+## 9.3. Validar varios campos del modelo con `clean()`
 
 Se usa cuando hay que comparar campos del mismo objeto.
 
@@ -820,7 +1181,7 @@ Si ambas fechas son el mismo día, la validación no da error.
 
 En cada caso cambia los nombres por los campos reales del modelo. Comprueba que los campos pueden tener valor antes de compararlos.
 
-## 8.4. Validar en `forms.py`: un campo
+## 9.4. Validar en `forms.py`: un campo
 
 En un `Form` o `ModelForm`, crea un método `clean_nombre()` para validar el campo `nombre`:
 
@@ -845,7 +1206,7 @@ Reglas:
 - Si es correcto, hay que devolverlo con `return`.
 - Si es incorrecto, se lanza `forms.ValidationError`.
 
-## 8.5. Validar varios campos en `forms.py`
+## 9.5. Validar varios campos en `forms.py`
 
 Usa `clean()` cuando la regla compara dos o más campos del formulario. También aquí debes decidir si se permite el mismo día:
 
@@ -879,7 +1240,7 @@ def clean(self):
 
 `self.add_error('campo', mensaje)` muestra el error junto al campo indicado. También se puede usar `raise forms.ValidationError('mensaje general')` para un error general del formulario.
 
-## 8.6. Validaciones habituales: chuleta rápida
+## 9.6. Validaciones habituales: chuleta rápida
 
 | Si el enunciado dice... | Solución habitual |
 |---|---|
@@ -899,7 +1260,7 @@ def clean(self):
 | Campo opcional | `blank=True` |
 | Casilla sí/no | `BooleanField(default=...)` |
 
-## 8.7. ¿Cuándo se ejecutan estas validaciones?
+## 9.7. ¿Cuándo se ejecutan estas validaciones?
 
 - `ModelForm.is_valid()` ejecuta la validación del formulario y la validación del modelo asociado, incluyendo `clean()`.
 - `Form.is_valid()` ejecuta las validaciones definidas en ese formulario.
@@ -914,7 +1275,7 @@ obj.full_clean()  # comprueba los datos y lanza ValidationError si hay errores
 obj.save()        # guarda si la validación no ha fallado
 ```
 
-## 8.8. Restricciones de base de datos (solo si las piden)
+## 9.8. Restricciones de base de datos (solo si las piden)
 
 Para reglas que deben proteger también la base de datos, existen restricciones. No las añadas si el enunciado no las pide.
 
@@ -950,7 +1311,7 @@ class Meta:
 
 Después de añadir o cambiar campos o restricciones del modelo, ejecuta `makemigrations` y `migrate`.
 
-## 8.9. Plantilla mínima de `models.py` para adaptar
+## 9.9. Plantilla mínima de `models.py` para adaptar
 
 No copies todas las validaciones de ejemplo. Añade solo las que pida el enunciado:
 
@@ -986,9 +1347,9 @@ class Elemento(models.Model):
 
 Si no necesitas validar fechas, elimina esos campos y el `clean()`. Si no necesitas validar precios, elimina el validador y su importación. **No dejes código de ejemplo que haga referencia a campos que no existen en tu modelo.**
 
-# 9. FORMULARIOS: `forms.py`
+# 10. FORMULARIOS: `forms.py`
 
-## 9.1. Formulario automático para crear y editar
+## 10.1. Formulario automático para crear y editar
 
 ```python
 from django import forms
@@ -1010,7 +1371,7 @@ class TallerForm(forms.ModelForm):
 - `widgets`: cambia cómo se muestran los campos HTML.
 - Las relaciones `ForeignKey` y `ManyToManyField` pueden incluirse en `fields`; Django genera controles de selección.
 
-## 9.2. Formulario de búsqueda independiente
+## 10.2. Formulario de búsqueda independiente
 
 No guarda un modelo: recoge criterios de búsqueda.
 
@@ -1029,7 +1390,7 @@ class BusquedaForm(forms.Form):
 
 Añade únicamente los campos que solicite el enunciado.
 
-# 10. VISTAS: `views.py`
+# 11. VISTAS: `views.py`
 
 Las cuatro operaciones básicas:
 
@@ -1038,7 +1399,7 @@ Las cuatro operaciones básicas:
 - Editar: recuperar registro y guardar cambios.
 - Eliminar: pedir confirmación y borrar.
 
-## 10.1. Plantilla CRUD
+## 11.1. Plantilla CRUD
 
 Adapta los nombres de modelo, formulario, variable y rutas de plantillas:
 
@@ -1101,7 +1462,7 @@ def eliminar(request, id):
 
 Si cambiaste el nombre de la aplicación a `talleres`, cambia también las rutas de plantilla `principal/...` por `talleres/...`.
 
-## 10.2. Qué significa cada parte
+## 11.2. Qué significa cada parte
 
 - `request.GET`: datos enviados por URL, habitual para filtros.
 - `request.POST`: datos enviados por formulario.
@@ -1114,7 +1475,7 @@ Si cambiaste el nombre de la aplicación a `talleres`, cambia también las rutas
 - `get_object_or_404()`: obtiene el objeto o devuelve error 404 si no existe.
 - `render()`: muestra una plantilla HTML.
 
-## 10.3. Mostrar relaciones en las vistas y en HTML
+## 11.3. Mostrar relaciones en las vistas y en HTML
 
 **Para mostrar objetos relacionados, normalmente no necesitas una vista distinta.** Recuperas el objeto o listado en la vista, lo envías en el diccionario de `render()` y recorres la relación en la plantilla.
 
@@ -1246,11 +1607,11 @@ En el HTML puedes usar tanto sus campos como sus relaciones:
 3. En `render()` lo envías a la plantilla mediante un diccionario.
 4. En HTML accedes a la relación con `objeto.campo_relacion` (ForeignKey) o `objeto.relacion.all` (ManyToMany).
 
-# 11. BÚSQUEDA AVANZADA
+# 12. BÚSQUEDA AVANZADA
 
 La búsqueda suele hacerse en la vista `listar()` usando `request.GET`, un `BusquedaForm` y filtros del QuerySet.
 
-## 11.1. Operadores que debes reconocer
+## 12.1. Operadores que debes reconocer
 
 | Enunciado | Filtro |
 |---|---|
@@ -1268,7 +1629,7 @@ La búsqueda suele hacerse en la vista `listar()` usando `request.GET`, un `Busq
 
 `i` en `icontains` significa que no distingue mayúsculas/minúsculas.
 
-## 11.2. Filtros combinados (AND)
+## 12.2. Filtros combinados (AND)
 
 Cada `.filter()` se aplica sobre el resultado anterior: los criterios se combinan con AND.
 
@@ -1283,7 +1644,7 @@ if datos.get('fecha_hasta'):
     elementos = elementos.filter(fecha_fin__lte=datos['fecha_hasta'])
 ```
 
-## 11.3. Buscar por un campo O por otro (`Q`)
+## 12.3. Buscar por un campo O por otro (`Q`)
 
 Si pide que el texto coincida en nombre **o** descripción:
 
@@ -1299,7 +1660,7 @@ elementos = elementos.filter(
 - `&` significa AND.
 - `~` niega una condición.
 
-## 11.4. Rango numérico
+## 12.4. Rango numérico
 
 ```python
 if datos.get('precio_min') is not None:
@@ -1311,7 +1672,7 @@ if datos.get('precio_max') is not None:
 
 Para campos numéricos, comprueba `is not None` si el valor `0` también es válido.
 
-## 11.5. Booleano en búsqueda
+## 12.5. Booleano en búsqueda
 
 En el formulario puedes usar un `ChoiceField` para distinguir todos, sí y no:
 
@@ -1329,7 +1690,7 @@ if datos.get('disponible'):
     elementos = elementos.filter(disponible=(datos['disponible'] == 'True'))
 ```
 
-## 11.6. Mostrar formulario de búsqueda en HTML
+## 12.6. Mostrar formulario de búsqueda en HTML
 
 ```django
 <form method="get">
@@ -1341,9 +1702,9 @@ if datos.get('disponible'):
 
 Al usar GET, los criterios aparecen en la URL y se pueden combinar.
 
-# 12. URLS
+# 13. URLS
 
-## 12.1. `principal/urls.py` (URLs de la aplicación)
+## 13.1. `principal/urls.py` (URLs de la aplicación)
 
 ```python
 from django.urls import path
@@ -1359,7 +1720,7 @@ urlpatterns = [
 
 Los nombres `listar`, `crear`, `editar` y `eliminar` se utilizan en los `redirect()` y `{% url %}`.
 
-## 12.2. `config/urls.py` (URLs del proyecto)
+## 13.2. `config/urls.py` (URLs del proyecto)
 
 ```python
 from django.contrib import admin
@@ -1373,7 +1734,7 @@ urlpatterns = [
 
 Si cambiaste la aplicación, sustituye `principal.urls` por el nombre nuevo, por ejemplo `talleres.urls`.
 
-# 13. PLANTILLAS HTML
+# 14. PLANTILLAS HTML
 
 La plantilla del proyecto tiene una estructura común con base, cabecera, pie y páginas del CRUD.
 
@@ -1390,7 +1751,7 @@ templates/
 
 Si renombraste la aplicación, cambia también la carpeta y las rutas internas.
 
-## 13.1. Heredar de la base
+## 14.1. Heredar de la base
 
 En las páginas hijas:
 
@@ -1398,7 +1759,7 @@ En las páginas hijas:
 {% extends 'principal/base.html' %}
 ```
 
-## 13.2. Incluir cabecera y pie
+## 14.2. Incluir cabecera y pie
 
 En `base.html`:
 
@@ -1410,7 +1771,7 @@ En `base.html`:
 
 Los nombres de bloques deben coincidir entre `base.html` y las páginas hijas.
 
-## 13.3. Listar registros
+## 14.3. Listar registros
 
 ```django
 {% for elemento in elementos %}
@@ -1425,7 +1786,7 @@ Los nombres de bloques deben coincidir entre `base.html` y las páginas hijas.
 
 Cambia `nombre` y `descripcion` por los campos reales del modelo.
 
-## 13.4. Formulario de crear/editar
+## 14.4. Formulario de crear/editar
 
 ```django
 <form method="post">
@@ -1437,7 +1798,7 @@ Cambia `nombre` y `descripcion` por los campos reales del modelo.
 
 `{% csrf_token %}` es necesario en formularios POST.
 
-## 13.5. Confirmar eliminación
+## 14.5. Confirmar eliminación
 
 ```django
 <p>¿Seguro que quieres eliminar {{ elemento }}?</p>
@@ -1449,7 +1810,7 @@ Cambia `nombre` y `descripcion` por los campos reales del modelo.
 
 La vista muestra la confirmación con GET y elimina al recibir POST.
 
-## 13.6. Botón o enlace según el enunciado
+## 14.6. Botón o enlace según el enunciado
 
 Botón que envía a una URL:
 
@@ -1467,7 +1828,7 @@ Enlace a una URL:
 
 Si la profesora especifica qué operaciones deben ser botones o enlaces, adapta el HTML correspondiente. Las vistas y rutas pueden seguir siendo las mismas.
 
-# 14. ADMINISTRADOR DE DJANGO
+# 15. ADMINISTRADOR DE DJANGO
 
 En `principal/admin.py`, importa y registra los modelos que quieras administrar:
 
@@ -1490,7 +1851,7 @@ Entrar en:
 http://127.0.0.1:8000/admin/
 ```
 
-# 15. BASE DE DATOS Y MIGRACIONES
+# 16. BASE DE DATOS Y MIGRACIONES
 
 La plantilla usa SQLite y el archivo `db.sqlite3`.
 
@@ -1510,11 +1871,11 @@ Si solo cambias `views.py`, `forms.py`, `urls.py` o HTML, normalmente no necesit
 
 No borres `db.sqlite3` ni la carpeta `migrations` para solucionar un error sin comprobar antes qué ocurre.
 
-# 16. FIXTURES: CARGAR Y EXPORTAR DATOS
+# 17. FIXTURES: CARGAR Y EXPORTAR DATOS
 
 Un fixture es un archivo de datos (normalmente JSON) que permite cargar registros de prueba.
 
-## 16.1. Cargar un fixture proporcionado
+## 17.1. Cargar un fixture proporcionado
 
 Primero aplica las migraciones. Después:
 
@@ -1530,7 +1891,7 @@ python manage.py loaddata datos_prueba
 
 Usa el nombre y la ruta reales del archivo entregado.
 
-## 16.2. Exportar datos a JSON
+## 17.2. Exportar datos a JSON
 
 ```powershell
 python manage.py dumpdata principal --indent 4 -o datos_prueba.json
@@ -1538,11 +1899,11 @@ python manage.py dumpdata principal --indent 4 -o datos_prueba.json
 
 Cambia `principal` por el nombre real de la aplicación.
 
-## 16.3. Comprobar que se han cargado
+## 17.3. Comprobar que se han cargado
 
 Arranca el servidor y comprueba los registros en la página de listado o en `/admin/`.
 
-# 17. ARRANCAR Y PROBAR
+# 18. ARRANCAR Y PROBAR
 
 Arrancar:
 
@@ -1578,7 +1939,7 @@ Prueba como mínimo:
 
 Detener el servidor: `CTRL + C`.
 
-# 18. GIT Y ENTREGA
+# 19. GIT Y ENTREGA
 
 Antes de subir el proyecto, revisa `.gitignore` (apartado 20) y trabaja en ramas `feature` si lo pide el enunciado (apartado 21). Para un proyecto ya conectado al repositorio, el flujo básico es:
 
@@ -1593,7 +1954,7 @@ Si estás trabajando en una rama nueva, publica la primera vez con `git push -u 
 
 El aviso de Git sobre `LF` y `CRLF` en Windows suele ser un aviso de finales de línea, no un error que impida guardar el archivo.
 
-# 19. REQUISITO ESPECÍFICO: MODIFICAR Y ELIMINAR PRODUCTOS
+# 20. REQUISITO ESPECÍFICO: MODIFICAR Y ELIMINAR PRODUCTOS
 
 El enunciado distingue dos trabajos. **No son dos CRUD completos obligatoriamente.**
 
@@ -1604,7 +1965,7 @@ El enunciado distingue dos trabajos. **No son dos CRUD completos obligatoriament
 
 La profesora proporciona el código de los otros modelos relacionados. Por tanto, **no vuelvas a crear el modelo `Producto` si ya te lo entrega**. Utiliza ese modelo en el formulario y en las vistas.
 
-## 19.1. Crear el formulario de Producto
+## 20.1. Crear el formulario de Producto
 
 En `forms.py`, importa los dos modelos y crea un `ModelForm` para cada uno. Adapta los campos a los que realmente tenga cada modelo:
 
@@ -1625,7 +1986,7 @@ class ProductoForm(forms.ModelForm):
 
 `fields = '__all__'` incluye todos los campos editables del modelo. Si el enunciado indica qué campos se pueden modificar, escribe esos campos en una lista en vez de usar `__all__`.
 
-## 19.2. Vista para modificar un Producto
+## 20.2. Vista para modificar un Producto
 
 En `views.py`, importa `Producto` y `ProductoForm`. La estructura es la misma que la vista de editar Promoción: cambia el modelo y el formulario.
 
@@ -1655,7 +2016,7 @@ def editar_producto(request, id):
 - `formulario.save()`: guarda los cambios.
 - `redirect('listar')`: vuelve al listado de Promociones. Cambia el destino si el enunciado tiene otro listado al que volver.
 
-## 19.3. Vista para eliminar un Producto
+## 20.3. Vista para eliminar un Producto
 
 ```python
 def eliminar_producto(request, id):
@@ -1677,7 +2038,7 @@ def eliminar_producto(request, id):
 
 **Atención a las relaciones:** si Producto está relacionado con Promoción, revisa el `on_delete` que la profesora haya puesto. `CASCADE` puede borrar los objetos dependientes; `PROTECT` impide borrar un producto relacionado. No cambies esa regla sin mirar el modelo y el enunciado.
 
-## 19.4. Añadir las URLs de Producto
+## 20.4. Añadir las URLs de Producto
 
 En `principal/urls.py` añade las dos rutas:
 
@@ -1688,7 +2049,7 @@ path('producto/eliminar/<int:id>/', views.eliminar_producto, name='eliminar_prod
 
 Si la aplicación se llama de otra manera, el archivo sigue siendo `urls.py` dentro de esa aplicación; no cambies los nombres de las rutas salvo que quieras o te lo pidan.
 
-## 19.5. Poner los enlaces en el HTML
+## 20.5. Poner los enlaces en el HTML
 
 Los enlaces necesitan el ID del producto. Colócalos en la plantilla donde se esté mostrando cada producto:
 
@@ -1709,7 +2070,7 @@ La variable `producto` debe ser el nombre que estés usando en el `{% for %}` o 
 
 Para que esos enlaces aparezcan, la página debe tener acceso a los productos (por ejemplo, una vista/listado de productos o los productos relacionados que se muestren junto a una promoción). **El enunciado solo exige modificar y eliminar Producto; no añadas crear/listar Producto como funcionalidades independientes salvo que te lo pidan o necesites mostrar los productos para acceder a sus acciones.**
 
-## 19.6. Qué archivos modificas para este requisito
+## 20.6. Qué archivos modificas para este requisito
 
 | Archivo | Qué añades |
 |---|---|
@@ -1722,7 +2083,7 @@ Reutiliza `formulario.html` y `eliminar.html` si ya sirven para cualquier modelo
 
 ---
 
-# 20. ARCHIVO `.gitignore`
+# 21. ARCHIVO `.gitignore`
 
 El `.gitignore` indica a Git qué archivos locales o temporales no debe subir al repositorio.
 
@@ -1781,7 +2142,7 @@ Si un archivo ya estaba siendo seguido por Git antes de añadirlo al `.gitignore
 
 ---
 
-# 21. GIT FLOW: RAMAS `feature`
+# 22. GIT FLOW: RAMAS `feature`
 
 Una rama permite trabajar en una funcionalidad sin hacer todos los cambios directamente en `main`.
 
@@ -1798,7 +2159,7 @@ main
 
 No tienes que crear todas las ramas al principio. Crea una rama cuando vayas a trabajar en esa funcionalidad.
 
-## 21.1. Crear una rama para una funcionalidad
+## 22.1. Crear una rama para una funcionalidad
 
 Desde `main`, actualiza la rama y crea la nueva:
 
@@ -1808,7 +2169,7 @@ git pull
 git switch -c feature/modelos
 ```
 
-## 21.2. Guardar los cambios en esa rama
+## 22.2. Guardar los cambios en esa rama
 
 ```powershell
 git status
@@ -1819,7 +2180,7 @@ git push -u origin feature/modelos
 
 `-u origin feature/modelos` publica la rama en GitHub y configura su seguimiento remoto. En los siguientes envíos desde esa rama basta con `git push`.
 
-## 21.3. Fusionar la funcionalidad en `main`
+## 22.3. Fusionar la funcionalidad en `main`
 
 Cuando hayas terminado y comprobado esa funcionalidad:
 
@@ -1848,7 +2209,7 @@ git merge feature/crud-promocion
 git push
 ```
 
-## 21.4. Comprobar ramas y estado
+## 22.4. Comprobar ramas y estado
 
 ```powershell
 git branch
@@ -1867,7 +2228,7 @@ Si aparece un conflicto, Git te indicará los archivos afectados. Resuelve las m
 
 ---
 
-# 22. CHULETA RÁPIDA DE COMANDOS
+# 23. CHULETA RÁPIDA DE COMANDOS
 
 | Acción | Comando |
 |---|---|
@@ -1907,7 +2268,7 @@ python manage.py loaddata datos_prueba.json
 python manage.py runserver
 ```
 
-# 23. RECORDATORIOS PARA NO PERDER TIEMPO
+# 24. RECORDATORIOS PARA NO PERDER TIEMPO
 
 - Si solo piden cambiar `Elemento` por `Taller`, cambia el modelo y sus referencias; no renombres la aplicación.
 - Si piden otro nombre de aplicación, revisa carpeta, `INSTALLED_APPS`, `apps.py`, `include()`, imports, `render()`, carpeta de plantillas, `{% extends %}`, `{% include %}` y rutas estáticas.
