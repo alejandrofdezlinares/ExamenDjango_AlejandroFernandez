@@ -435,17 +435,27 @@ Por ejemplo: `Cliente 1 --> N Pedido`. Así ves directamente qué relación es y
 
 ## 2.2. Elegir el tipo de cada campo
 
-| Si el enunciado pide... | Tipo habitual |
-|---|---|
-| Nombre, título, código | `CharField` |
-| Descripción larga | `TextField` |
-| Edad, unidades, puntuación entera | `IntegerField` o `PositiveIntegerField` |
-| Precio, descuento con decimales | `DecimalField` |
-| Fecha | `DateField` |
-| Fecha y hora | `DateTimeField` |
-| Sí o no | `BooleanField` |
-| Correo electrónico | `EmailField` |
-| Opciones cerradas | `CharField` con `choices` |
+| Si el enunciado pide...              | Tipo habitual                           |
+| ------------------------------------ | --------------------------------------- |
+| Nombre, título, código               | `CharField`                             |
+| Descripción larga                    | `TextField`                             |
+| Edad, unidades, puntuación entera    | `IntegerField` o `PositiveIntegerField` |
+| Número entero negativo o positivo    | `IntegerField`                          |
+| Número entero positivo               | `PositiveIntegerField`                  |
+| Precio, descuento con decimales      | `DecimalField`                          |
+| Número decimal sin precisión fija    | `FloatField`                            |
+| Fecha                                | `DateField`                             |
+| Fecha y hora                         | `DateTimeField`                         |
+| Hora                                 | `TimeField`                             |
+| Se crea checkbox                     | `BooleanField`                          |
+| Correo electrónico                   | `EmailField`                            |
+| Dirección web                        | `URLField`                              |
+| Opciones cerradas                    | `CharField` con `choices`               |
+| Código identificador único universal | `UUIDField`                             |
+| Archivo adjunto                      | `FileField`                             |
+| Imagen o fotografía                  | `ImageField`                            |
+| Texto para URL amigable              | `SlugField`                             |
+| Datos estructurados en formato JSON  | `JSONField`                             |
 
 No elijas el tipo solo por costumbre: comprueba si el enunciado exige decimales, valores negativos, longitud o una fecha.
 
