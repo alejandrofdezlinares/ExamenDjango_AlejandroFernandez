@@ -13,18 +13,19 @@ Sigue este orden para no olvidarte de nada:
 1. Leer el enunciado y apuntar modelos, campos, relaciones, validaciones, CRUD y filtros.
 2. Abrir la carpeta que contiene `manage.py`.
 3. Activar el entorno virtual e instalar dependencias.
-4. Decidir si se mantiene `principal` o hay que cambiar/crear el nombre de la aplicación.
-5. Revisar `settings.py`, `apps.py` y las URLs si cambia el nombre de la aplicación.
-6. Hacer los modelos y las relaciones en `models.py`.
-7. Añadir las validaciones donde las pidan.
-8. Crear/aplicar migraciones.
-9. Adaptar `forms.py`.
-10. Adaptar `views.py`: listar, crear, editar, eliminar y filtros.
-11. Revisar `urls.py` de la aplicación y `config/urls.py`.
-12. Adaptar las plantillas HTML.
-13. Cargar fixture si lo piden.
-14. Probar todo en el navegador.
-15. Guardar y entregar con Git.
+4. Decidir si se mantiene `principal` o hay que cambiar el nombre de la aplicación.
+5. Crear/revisar `.gitignore` y preparar Git según lo que pida el examen.
+6. Revisar `settings.py`, `apps.py` y las URLs si cambia el nombre de la aplicación.
+7. Hacer los modelos y las relaciones en `models.py` (sin duplicar los modelos que proporciona la profesora).
+8. Añadir las validaciones donde las pidan.
+9. Crear/aplicar migraciones.
+10. Adaptar `forms.py` para Promoción y, si hace falta, Producto.
+11. Adaptar `views.py`: CRUD completo de Promoción, modificación/eliminación de Producto y filtros.
+12. Revisar `urls.py` de la aplicación y `config/urls.py`.
+13. Adaptar las plantillas HTML y colocar los enlaces/botones para cada operación.
+14. Cargar fixture si lo piden.
+15. Probar todo en el navegador.
+16. Guardar los cambios en ramas `feature`, fusionarlas en `main` y subirlas a GitHub.
 
 **No cambies el nombre de la aplicación si el enunciado solo pide cambiar `Elemento` por otro modelo.** El modelo y la aplicación son cosas distintas.
 
@@ -392,9 +393,9 @@ class Taller(models.Model):
     def clean(self):
         super().clean()
         if self.fecha_inicio and self.fecha_fin:
-            if self.fecha_inicio >= self.fecha_fin:
+            if self.fecha_fin < self.fecha_inicio:
                 raise ValidationError({
-                    'fecha_fin': 'La fecha fin debe ser posterior a la fecha inicio.'
+                    'fecha_fin': 'La fecha fin no puede ser anterior a la fecha de inicio.'
                 })
 
     def __str__(self):
@@ -562,7 +563,11 @@ Otros validadores disponibles: `EmailValidator`, `URLValidator`, `MinValueValida
 
 ## 8.3. Validar varios campos del modelo con `clean()`
 
-Se usa cuando hay que comparar campos del mismo objeto. Ejemplo: la fecha de inicio debe ser anterior a la fecha de fin.
+Se usa cuando hay que comparar campos del mismo objeto.
+
+**IMPORTANTE: hay dos posibilidades. Lee exactamente lo que dice el enunciado.**
+
+**Opción A: el mismo día SÍ está permitido.** Solo se rechaza una fecha final anterior a la inicial. Utiliza `<`:
 
 ```python
 from django.core.exceptions import ValidationError
@@ -571,11 +576,26 @@ def clean(self):
     super().clean()
 
     if self.fecha_inicio and self.fecha_fin:
-        if self.fecha_inicio >= self.fecha_fin:
+        if self.fecha_fin < self.fecha_inicio:
+            raise ValidationError({
+                'fecha_fin': 'La fecha fin no puede ser anterior a la fecha de inicio.'
+            })
+```
+
+**Opción B: el mismo día NO está permitido.** La fecha final tiene que ser estrictamente posterior. Utiliza `<=`:
+
+```python
+def clean(self):
+    super().clean()
+
+    if self.fecha_inicio and self.fecha_fin:
+        if self.fecha_fin <= self.fecha_inicio:
             raise ValidationError({
                 'fecha_fin': 'La fecha fin debe ser posterior a la fecha de inicio.'
             })
 ```
+
+**Cómo elegir:** «no puede ser anterior» normalmente permite el mismo día (`<`). «Debe ser posterior» o «fecha final después de la inicial» exige que sea otro día (`<=` para detectar el error).
 
 Otros ejemplos que puedes adaptar:
 
@@ -593,6 +613,8 @@ if self.fecha_limite and self.fecha_inicio:
     if self.fecha_limite < self.fecha_inicio:
         raise ValidationError({'fecha_limite': 'No puede ser anterior al inicio.'})
 ```
+
+Si ambas fechas son el mismo día, la validación no da error.
 
 En cada caso cambia los nombres por los campos reales del modelo. Comprueba que los campos pueden tener valor antes de compararlos.
 
@@ -623,7 +645,9 @@ Reglas:
 
 ## 8.5. Validar varios campos en `forms.py`
 
-Usa `clean()` cuando la regla compara dos o más campos del formulario:
+Usa `clean()` cuando la regla compara dos o más campos del formulario. También aquí debes decidir si se permite el mismo día:
+
+**Mismo día permitido:** se rechaza solo si la fecha final es anterior (`<`).
 
 ```python
 def clean(self):
@@ -631,8 +655,22 @@ def clean(self):
     desde = datos.get('fecha_inicio')
     hasta = datos.get('fecha_fin')
 
-    if desde and hasta and desde >= hasta:
-        self.add_error('fecha_fin', 'La fecha fin debe ser posterior.')
+    if desde and hasta and hasta < desde:
+        self.add_error('fecha_fin', 'No puede ser anterior a la fecha de inicio.')
+
+    return datos
+```
+
+**Mismo día NO permitido:** se rechaza si la fecha final es anterior o igual (`<=`).
+
+```python
+def clean(self):
+    datos = super().clean()
+    desde = datos.get('fecha_inicio')
+    hasta = datos.get('fecha_fin')
+
+    if desde and hasta and hasta <= desde:
+        self.add_error('fecha_fin', 'Debe ser posterior a la fecha de inicio.')
 
     return datos
 ```
@@ -651,7 +689,8 @@ def clean(self):
 | URL válida | `URLField()` |
 | Campo único | `unique=True` |
 | Solo valores concretos | `choices` |
-| Fecha inicio anterior a fecha fin | `clean()` del modelo o del formulario, según enunciado |
+| Fecha final anterior a la inicial; mismo día permitido | `clean()` con `fecha_fin < fecha_inicio` |
+| Fecha final debe ser posterior; mismo día NO permitido | `clean()` con `fecha_fin <= fecha_inicio` |
 | Dos campos deben coincidir | `clean()` del formulario/modelo |
 | Un campo depende de otro | `clean()` |
 | Patrón concreto (DNI/código, si se especifica) | `RegexValidator` o `clean_campo()` |
@@ -734,9 +773,9 @@ class Elemento(models.Model):
         super().clean()
 
         if self.fecha_inicio and self.fecha_fin:
-            if self.fecha_inicio >= self.fecha_fin:
+            if self.fecha_fin < self.fecha_inicio:
                 raise ValidationError({
-                    'fecha_fin': 'Debe ser posterior a la fecha de inicio.'
+                    'fecha_fin': 'No puede ser anterior a la fecha de inicio.'
                 })
 
     def __str__(self):
@@ -1196,6 +1235,8 @@ Prueba como mínimo:
 - [ ] Se puede crear un registro.
 - [ ] Se puede editar un registro existente.
 - [ ] Se puede eliminar tras confirmar.
+- [ ] Si el enunciado lo pide, se puede modificar un Producto.
+- [ ] Si el enunciado lo pide, se puede eliminar un Producto.
 - [ ] Los campos y relaciones aparecen correctamente.
 - [ ] Las validaciones impiden guardar datos incorrectos.
 - [ ] Los filtros funcionan por separado y combinados.
@@ -1205,18 +1246,294 @@ Detener el servidor: `CTRL + C`.
 
 # 18. GIT Y ENTREGA
 
-Si el proyecto ya está conectado al repositorio:
+Antes de subir el proyecto, revisa `.gitignore` (apartado 20) y trabaja en ramas `feature` si lo pide el enunciado (apartado 21). Para un proyecto ya conectado al repositorio, el flujo básico es:
 
 ```powershell
 git status
 git add .
-git commit -m "Examen Django terminado"
+git commit -m "Descripción de los cambios"
 git push
 ```
 
+Si estás trabajando en una rama nueva, publica la primera vez con `git push -u origin nombre-rama`. Después fusiona la rama en `main` siguiendo el apartado 21.
+
 El aviso de Git sobre `LF` y `CRLF` en Windows suele ser un aviso de finales de línea, no un error que impida guardar el archivo.
 
-# 19. CHULETA RÁPIDA DE COMANDOS
+# 19. REQUISITO ESPECÍFICO: MODIFICAR Y ELIMINAR PRODUCTOS
+
+El enunciado distingue dos trabajos. **No son dos CRUD completos obligatoriamente.**
+
+| Modelo | Qué operaciones pide | Qué tienes que programar |
+|---|---|---|
+| `Promocion` | CRUD completo | Crear, listar, editar y eliminar promociones. |
+| `Producto` | Modificar y eliminar | Una vista para editar productos y otra para eliminarlos. |
+
+La profesora proporciona el código de los otros modelos relacionados. Por tanto, **no vuelvas a crear el modelo `Producto` si ya te lo entrega**. Utiliza ese modelo en el formulario y en las vistas.
+
+## 19.1. Crear el formulario de Producto
+
+En `forms.py`, importa los dos modelos y crea un `ModelForm` para cada uno. Adapta los campos a los que realmente tenga cada modelo:
+
+```python
+from django import forms
+from .models import Promocion, Producto
+
+class PromocionForm(forms.ModelForm):
+    class Meta:
+        model = Promocion
+        fields = '__all__'
+
+class ProductoForm(forms.ModelForm):
+    class Meta:
+        model = Producto
+        fields = '__all__'
+```
+
+`fields = '__all__'` incluye todos los campos editables del modelo. Si el enunciado indica qué campos se pueden modificar, escribe esos campos en una lista en vez de usar `__all__`.
+
+## 19.2. Vista para modificar un Producto
+
+En `views.py`, importa `Producto` y `ProductoForm`. La estructura es la misma que la vista de editar Promoción: cambia el modelo y el formulario.
+
+```python
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Producto
+from .forms import ProductoForm
+
+def editar_producto(request, id):
+    producto = get_object_or_404(Producto, id=id)
+    formulario = ProductoForm(
+        request.POST or None,
+        instance=producto
+    )
+
+    if request.method == 'POST' and formulario.is_valid():
+        formulario.save()
+        return redirect('listar')
+
+    return render(request, 'principal/formulario.html', {
+        'formulario': formulario
+    })
+```
+
+- `get_object_or_404`: busca el producto por su ID; si no existe, devuelve 404.
+- `instance=producto`: carga los datos actuales para modificarlos, no crea otro producto.
+- `formulario.save()`: guarda los cambios.
+- `redirect('listar')`: vuelve al listado de Promociones. Cambia el destino si el enunciado tiene otro listado al que volver.
+
+## 19.3. Vista para eliminar un Producto
+
+```python
+def eliminar_producto(request, id):
+    producto = get_object_or_404(Producto, id=id)
+
+    if request.method == 'POST':
+        producto.delete()
+        return redirect('listar')
+
+    return render(request, 'principal/eliminar.html', {
+        'elemento': producto
+    })
+```
+
+- Primero recupera el producto.
+- En GET muestra la confirmación.
+- En POST lo elimina.
+- Se reutiliza la plantilla `eliminar.html` cambiando el objeto que se muestra.
+
+**Atención a las relaciones:** si Producto está relacionado con Promoción, revisa el `on_delete` que la profesora haya puesto. `CASCADE` puede borrar los objetos dependientes; `PROTECT` impide borrar un producto relacionado. No cambies esa regla sin mirar el modelo y el enunciado.
+
+## 19.4. Añadir las URLs de Producto
+
+En `principal/urls.py` añade las dos rutas:
+
+```python
+path('producto/editar/<int:id>/', views.editar_producto, name='editar_producto'),
+path('producto/eliminar/<int:id>/', views.eliminar_producto, name='eliminar_producto'),
+```
+
+Si la aplicación se llama de otra manera, el archivo sigue siendo `urls.py` dentro de esa aplicación; no cambies los nombres de las rutas salvo que quieras o te lo pidan.
+
+## 19.5. Poner los enlaces en el HTML
+
+Los enlaces necesitan el ID del producto. Colócalos en la plantilla donde se esté mostrando cada producto:
+
+```django
+<a href="{% url 'editar_producto' producto.id %}">Editar producto</a>
+<a href="{% url 'eliminar_producto' producto.id %}">Eliminar producto</a>
+```
+
+La variable `producto` debe ser el nombre que estés usando en el `{% for %}` o que envíes desde la vista. Por ejemplo:
+
+```django
+{% for producto in productos %}
+    <h3>{{ producto.nombre }}</h3>
+    <a href="{% url 'editar_producto' producto.id %}">Editar</a>
+    <a href="{% url 'eliminar_producto' producto.id %}">Eliminar</a>
+{% endfor %}
+```
+
+Para que esos enlaces aparezcan, la página debe tener acceso a los productos (por ejemplo, una vista/listado de productos o los productos relacionados que se muestren junto a una promoción). **El enunciado solo exige modificar y eliminar Producto; no añadas crear/listar Producto como funcionalidades independientes salvo que te lo pidan o necesites mostrar los productos para acceder a sus acciones.**
+
+## 19.6. Qué archivos modificas para este requisito
+
+| Archivo | Qué añades |
+|---|---|
+| `forms.py` | `ProductoForm`. |
+| `views.py` | `editar_producto()` y `eliminar_producto()`. |
+| `urls.py` | Dos rutas con `<int:id>`. |
+| HTML | Enlaces para editar y eliminar cada producto mostrado. |
+
+Reutiliza `formulario.html` y `eliminar.html` si ya sirven para cualquier modelo. No dupliques plantillas sin necesidad.
+
+---
+
+# 20. ARCHIVO `.gitignore`
+
+El `.gitignore` indica a Git qué archivos locales o temporales no debe subir al repositorio.
+
+Créalo en la raíz del proyecto, al mismo nivel que `manage.py`:
+
+```text
+proyecto/
+├── .gitignore
+├── manage.py
+├── db.sqlite3
+├── config/
+└── principal/
+```
+
+Contenido recomendado para este proyecto:
+
+```gitignore
+# Entornos virtuales
+venv/
+.venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local (no incluir si no la piden)
+db.sqlite3
+
+# Configuración privada
+.env
+
+# Archivos del editor
+.vscode/
+.idea/
+
+# Archivos estáticos recopilados para despliegue
+staticfiles/
+```
+
+**No añadas estas exclusiones:**
+
+- `migrations/`: las migraciones deben subirse a Git.
+- `fixtures/` o `datos_prueba.json`: súbelos si forman parte de la entrega.
+- `requirements.txt`: debe subirse para indicar las dependencias.
+- `templates/`, `static/` ni el código Python del proyecto.
+
+Si la profesora pide entregar también `db.sqlite3`, quita esa línea del `.gitignore` y añádelo a Git.
+
+Comprueba qué archivos detecta Git:
+
+```powershell
+git status
+```
+
+Si un archivo ya estaba siendo seguido por Git antes de añadirlo al `.gitignore`, ignorarlo no lo quita automáticamente del repositorio.
+
+---
+
+# 21. GIT FLOW: RAMAS `feature`
+
+Una rama permite trabajar en una funcionalidad sin hacer todos los cambios directamente en `main`.
+
+Ejemplo de organización:
+
+```text
+main
+ ├── feature/modelos
+ ├── feature/crud-promocion
+ ├── feature/productos
+ ├── feature/busqueda
+ └── feature/templates
+```
+
+No tienes que crear todas las ramas al principio. Crea una rama cuando vayas a trabajar en esa funcionalidad.
+
+## 21.1. Crear una rama para una funcionalidad
+
+Desde `main`, actualiza la rama y crea la nueva:
+
+```powershell
+git switch main
+git pull
+git switch -c feature/modelos
+```
+
+## 21.2. Guardar los cambios en esa rama
+
+```powershell
+git status
+git add .
+git commit -m "Crear modelos y relaciones"
+git push -u origin feature/modelos
+```
+
+`-u origin feature/modelos` publica la rama en GitHub y configura su seguimiento remoto. En los siguientes envíos desde esa rama basta con `git push`.
+
+## 21.3. Fusionar la funcionalidad en `main`
+
+Cuando hayas terminado y comprobado esa funcionalidad:
+
+```powershell
+git switch main
+git pull
+git merge feature/modelos
+git push
+```
+
+Repite el proceso con otra funcionalidad, cambiando el nombre de la rama y el mensaje del commit. Por ejemplo:
+
+```powershell
+git switch -c feature/crud-promocion
+```
+
+Al terminar esa rama:
+
+```powershell
+git add .
+git commit -m "Crear CRUD de Promocion"
+git push -u origin feature/crud-promocion
+git switch main
+git pull
+git merge feature/crud-promocion
+git push
+```
+
+## 21.4. Comprobar ramas y estado
+
+```powershell
+git branch
+git status
+```
+
+- `git branch`: muestra las ramas locales; el asterisco indica la rama actual.
+- `git status`: muestra cambios pendientes.
+- `git switch nombre`: cambia de rama.
+- `git switch -c nombre`: crea y cambia a una rama nueva.
+- `git merge nombre`: incorpora esa rama en la rama actual.
+
+**Importante:** haz el `merge` estando en `main`. No borres una rama hasta comprobar que sus cambios están fusionados y subidos.
+
+Si aparece un conflicto, Git te indicará los archivos afectados. Resuelve las marcas de conflicto, guarda los archivos y ejecuta `git add .`, `git commit` si Git lo solicita y después `git push`.
+
+---
+
+# 22. CHULETA RÁPIDA DE COMANDOS
 
 | Acción | Comando |
 |---|---|
@@ -1256,7 +1573,7 @@ python manage.py loaddata datos_prueba.json
 python manage.py runserver
 ```
 
-# 20. RECORDATORIOS PARA NO PERDER TIEMPO
+# 23. RECORDATORIOS PARA NO PERDER TIEMPO
 
 - Si solo piden cambiar `Elemento` por `Taller`, cambia el modelo y sus referencias; no renombres la aplicación.
 - Si piden otro nombre de aplicación, revisa carpeta, `INSTALLED_APPS`, `apps.py`, `include()`, imports, `render()`, carpeta de plantillas, `{% extends %}`, `{% include %}` y rutas estáticas.
@@ -1269,3 +1586,8 @@ python manage.py runserver
 - Después de modificar modelos: `makemigrations` y `migrate`.
 - SQLite ya está configurada: no tienes que crear la base de datos manualmente.
 - No cambies archivos que ya funcionan si el enunciado no lo pide.
+- El CRUD completo es de Promoción; para Producto el enunciado pide modificar y eliminar, no necesariamente crear y listar.
+- Para editar un objeto existente usa `instance=objeto` en el `ModelForm`.
+- Los enlaces de editar/eliminar necesitan el ID del objeto y deben aparecer donde se muestre ese objeto.
+- No subas `venv/`, `__pycache__/` ni la base de datos local salvo que la pidan; sí sube `migrations/`, `requirements.txt` y los fixtures solicitados.
+- Si piden Git Flow, crea ramas `feature/...`, haz commits en ellas y fusiónalas en `main`.
