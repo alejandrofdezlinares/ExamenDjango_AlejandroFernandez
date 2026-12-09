@@ -1,3 +1,5 @@
+# CHULETA DEL EXAMEN DJANGO (ACTUALIZADA)
+
 Guía práctica para adaptar la plantilla del proyecto al enunciado, preparar la base de datos, hacer el CRUD, añadir relaciones, validaciones y búsquedas, probar y entregar.
 
 > **Idea principal:** el ZIP ya contiene un proyecto Django (`config`) y una aplicación de ejemplo (`principal`) con un CRUD de `Elemento`. No empieces desde cero. Reutiliza lo que funciona y cambia solo lo que pida el enunciado.
@@ -358,7 +360,7 @@ activo = models.BooleanField(default=True)
 - `default=...`: valor usado si no se proporciona otro.
 - `unique=True`: no permite repetir el valor.
 
-Para un campo booleano, `BooleanField` genera normalmente una casilla de verificación en el formulario automático `ModelForm`.
+Para un campo booleano, `BooleanField` genera normalmente una casilla de verificación en el formulario automático `ModelForm`. Las validaciones se explican paso a paso en el apartado 8.
 
 ## 6.3. `choices`: opciones cerradas
 
@@ -473,15 +475,55 @@ class Perfil(models.Model):
 
 **No dupliques la relación:** una `ForeignKey` o `OneToOneField` se declara una vez. `ManyToManyField` también se declara una vez.
 
-# 8. VALIDACIONES
+# 8. VALIDACIONES: QUÉ PONER Y DÓNDE
 
-Primero mira dónde las exige el enunciado. Si dice validaciones en el modelo, usa `models.py`. Si dice validaciones del formulario, usa `forms.py`.
+**Antes de programar:** subraya en el enunciado qué dato hay que validar y si la profesora especifica dónde hacerlo.
 
-## 8.1. Validadores de un campo en el modelo
+- **Un solo campo del modelo** (precio mínimo, porcentaje entre 0 y 100): validador en `models.py`.
+- **Varios campos relacionados** (fecha inicio anterior a fecha fin): método `clean()` en `models.py`.
+- **Regla que pide expresamente en el formulario**: `clean_campo()` o `clean()` en `forms.py`.
+- **No dupliques la misma validación** en modelo y formulario salvo que el enunciado lo pida.
+
+## 8.1. Validaciones que ya ofrecen los campos
+
+| Necesidad | Cómo se hace | Qué consigue |
+|---|---|---|
+| Campo obligatorio | No poner `blank=True` | El formulario exige un valor. |
+| Campo opcional en formulario | `blank=True` | Permite dejarlo vacío. |
+| Permitir `NULL` en base de datos | `null=True` | La columna puede guardar `NULL`. |
+| Longitud máxima de texto | `max_length=100` | Limita el texto a 100 caracteres. |
+| Valor no repetido | `unique=True` | No permite duplicados. |
+| Valor inicial | `default=True` o `default=0` | Usa ese valor si no se indica otro. |
+| Opciones cerradas | `choices=...` | Solo ofrece las opciones definidas. |
+| Formato de correo | `EmailField()` | Comprueba que el correo tenga formato válido. |
+| Formato de URL | `URLField()` | Comprueba que la URL tenga formato válido. |
+
+**Diferencia importante:** `blank=True` afecta a la validación de formularios; `null=True` afecta a cómo se guarda el dato en la base de datos. Para textos, normalmente se usa `blank=True` sin `null=True`.
+
+Ejemplos:
 
 ```python
-from django.core.validators import MinValueValidator, MaxValueValidator
+nombre = models.CharField(max_length=100)  # obligatorio
+observaciones = models.TextField(blank=True)  # opcional
+email = models.EmailField(unique=True)  # formato de correo y sin duplicados
+activo = models.BooleanField(default=True)  # casilla marcada por defecto
+```
 
+## 8.2. Validadores de un campo en `models.py`
+
+Importa los validadores que necesites:
+
+```python
+from django.core.validators import (
+    MinValueValidator, MaxValueValidator,
+    MinLengthValidator, MaxLengthValidator,
+    RegexValidator
+)
+```
+
+**Número mínimo y máximo** (precio no negativo, descuento entre 0 y 100):
+
+```python
 precio = models.DecimalField(
     max_digits=8,
     decimal_places=2,
@@ -493,9 +535,34 @@ descuento = models.IntegerField(
 )
 ```
 
-Otros validadores útiles: `MinLengthValidator`, `MaxLengthValidator`, `EmailValidator`, `RegexValidator`.
+**Longitud mínima y máxima:**
 
-## 8.2. Validar varios campos con `clean()` en el modelo
+```python
+codigo = models.CharField(
+    max_length=10,
+    validators=[MinLengthValidator(3)]
+)
+```
+
+`max_length=10` limita la longitud máxima; `MinLengthValidator(3)` exige al menos 3 caracteres.
+
+**Expresión regular** (por ejemplo, un código con un patrón concreto):
+
+```python
+codigo = models.CharField(
+    max_length=10,
+    validators=[RegexValidator(
+        regex=r'^[A-Z]{2}\d{4}$',
+        message='Usa dos letras mayúsculas y cuatro números.'
+    )]
+)
+```
+
+Otros validadores disponibles: `EmailValidator`, `URLValidator`, `MinValueValidator`, `MaxValueValidator`, `MinLengthValidator`, `MaxLengthValidator` y `RegexValidator`. Usa solo los que correspondan al enunciado.
+
+## 8.3. Validar varios campos del modelo con `clean()`
+
+Se usa cuando hay que comparar campos del mismo objeto. Ejemplo: la fecha de inicio debe ser anterior a la fecha de fin.
 
 ```python
 from django.core.exceptions import ValidationError
@@ -506,27 +573,57 @@ def clean(self):
     if self.fecha_inicio and self.fecha_fin:
         if self.fecha_inicio >= self.fecha_fin:
             raise ValidationError({
-                'fecha_fin': 'Debe ser posterior a la fecha de inicio.'
+                'fecha_fin': 'La fecha fin debe ser posterior a la fecha de inicio.'
             })
 ```
 
-`clean()` valida combinaciones de campos. `super().clean()` conserva las validaciones heredadas.
+Otros ejemplos que puedes adaptar:
 
-**Importante:** `save()` no ejecuta automáticamente `full_clean()` en todos los casos. Los `ModelForm` llaman a la validación del modelo durante `is_valid()`. Si el enunciado requiere validar también al guardar desde otros lugares, hay que contemplar esa llamada expresamente.
-
-## 8.3. Validar en un formulario
-
-En un `Form` o `ModelForm`, se puede validar un campo con `clean_nombre()`:
+**Una cantidad no puede superar el límite disponible:**
 
 ```python
-def clean_nombre(self):
-    nombre = self.cleaned_data['nombre']
-    if len(nombre) < 3:
-        raise forms.ValidationError('Debe tener al menos 3 caracteres.')
-    return nombre
+if self.cantidad and self.limite and self.cantidad > self.limite:
+    raise ValidationError({'cantidad': 'Supera el límite permitido.'})
 ```
 
-Para validar varios campos:
+**La fecha no puede ser anterior a otra fecha:**
+
+```python
+if self.fecha_limite and self.fecha_inicio:
+    if self.fecha_limite < self.fecha_inicio:
+        raise ValidationError({'fecha_limite': 'No puede ser anterior al inicio.'})
+```
+
+En cada caso cambia los nombres por los campos reales del modelo. Comprueba que los campos pueden tener valor antes de compararlos.
+
+## 8.4. Validar en `forms.py`: un campo
+
+En un `Form` o `ModelForm`, crea un método `clean_nombre()` para validar el campo `nombre`:
+
+```python
+from django import forms
+
+class TallerForm(forms.ModelForm):
+    # ... Meta del formulario ...
+
+    def clean_nombre(self):
+        nombre = self.cleaned_data['nombre']
+
+        if len(nombre) < 3:
+            raise forms.ValidationError('Debe tener al menos 3 caracteres.')
+
+        return nombre
+```
+
+Reglas:
+- El nombre del método es `clean_` + nombre del campo.
+- El valor validado se obtiene de `self.cleaned_data`.
+- Si es correcto, hay que devolverlo con `return`.
+- Si es incorrecto, se lanza `forms.ValidationError`.
+
+## 8.5. Validar varios campos en `forms.py`
+
+Usa `clean()` cuando la regla compara dos o más campos del formulario:
 
 ```python
 def clean(self):
@@ -539,6 +636,114 @@ def clean(self):
 
     return datos
 ```
+
+`self.add_error('campo', mensaje)` muestra el error junto al campo indicado. También se puede usar `raise forms.ValidationError('mensaje general')` para un error general del formulario.
+
+## 8.6. Validaciones habituales: chuleta rápida
+
+| Si el enunciado dice... | Solución habitual |
+|---|---|
+| Precio/cantidad no puede ser negativo | `MinValueValidator(0)` |
+| Descuento entre 0 y 100 | `MinValueValidator(0)` y `MaxValueValidator(100)` |
+| Texto con mínimo de caracteres | `MinLengthValidator(n)` o `clean_campo()` |
+| Texto con máximo de caracteres | `max_length=n` o `MaxLengthValidator(n)` |
+| Correo válido | `EmailField()` |
+| URL válida | `URLField()` |
+| Campo único | `unique=True` |
+| Solo valores concretos | `choices` |
+| Fecha inicio anterior a fecha fin | `clean()` del modelo o del formulario, según enunciado |
+| Dos campos deben coincidir | `clean()` del formulario/modelo |
+| Un campo depende de otro | `clean()` |
+| Patrón concreto (DNI/código, si se especifica) | `RegexValidator` o `clean_campo()` |
+| Campo opcional | `blank=True` |
+| Casilla sí/no | `BooleanField(default=...)` |
+
+## 8.7. ¿Cuándo se ejecutan estas validaciones?
+
+- `ModelForm.is_valid()` ejecuta la validación del formulario y la validación del modelo asociado, incluyendo `clean()`.
+- `Form.is_valid()` ejecuta las validaciones definidas en ese formulario.
+- Llamar directamente a `obj.save()` **no ejecuta automáticamente** `full_clean()` ni `clean()`.
+- Si guardas un objeto directamente desde Python y necesitas validar antes, haz `obj.full_clean()` y después `obj.save()`.
+
+Ejemplo:
+
+```python
+obj = Taller(...)
+obj.full_clean()  # comprueba los datos y lanza ValidationError si hay errores
+obj.save()        # guarda si la validación no ha fallado
+```
+
+## 8.8. Restricciones de base de datos (solo si las piden)
+
+Para reglas que deben proteger también la base de datos, existen restricciones. No las añadas si el enunciado no las pide.
+
+**Comprobar un rango entre campos con `CheckConstraint`:**
+
+```python
+from django.db import models
+from django.db.models import Q
+
+class Taller(models.Model):
+    precio = models.DecimalField(max_digits=8, decimal_places=2)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(precio__gte=0),
+                name='precio_no_negativo'
+            )
+        ]
+```
+
+**Unicidad conjunta de dos campos:**
+
+```python
+class Meta:
+    constraints = [
+        models.UniqueConstraint(
+            fields=['nombre', 'fecha_inicio'],
+            name='nombre_fecha_unicos'
+        )
+    ]
+```
+
+Después de añadir o cambiar campos o restricciones del modelo, ejecuta `makemigrations` y `migrate`.
+
+## 8.9. Plantilla mínima de `models.py` para adaptar
+
+No copies todas las validaciones de ejemplo. Añade solo las que pida el enunciado:
+
+```python
+from django.db import models
+from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator, MaxValueValidator
+
+
+class Elemento(models.Model):
+    nombre = models.CharField(max_length=100)
+    precio = models.DecimalField(
+        max_digits=8,
+        decimal_places=2,
+        validators=[MinValueValidator(0)]
+    )
+    fecha_inicio = models.DateField()
+    fecha_fin = models.DateField()
+    activo = models.BooleanField(default=True)
+
+    def clean(self):
+        super().clean()
+
+        if self.fecha_inicio and self.fecha_fin:
+            if self.fecha_inicio >= self.fecha_fin:
+                raise ValidationError({
+                    'fecha_fin': 'Debe ser posterior a la fecha de inicio.'
+                })
+
+    def __str__(self):
+        return self.nombre
+```
+
+Si no necesitas validar fechas, elimina esos campos y el `clean()`. Si no necesitas validar precios, elimina el validador y su importación. **No dejes código de ejemplo que haga referencia a campos que no existen en tu modelo.**
 
 # 9. FORMULARIOS: `forms.py`
 
