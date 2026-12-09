@@ -1,8 +1,4 @@
-# CHULETA DEL EXAMEN DJANGO (ACTUALIZADA)
-
-Guía práctica para adaptar la plantilla del proyecto al enunciado, preparar la base de datos, hacer el CRUD, añadir relaciones, validaciones y búsquedas, probar y entregar.
-
-> **Idea principal:** el ZIP ya contiene un proyecto Django (`config`) y una aplicación de ejemplo (`principal`) con un CRUD de `Elemento`. No empieces desde cero. Reutiliza lo que funciona y cambia solo lo que pida el enunciado.
+Git clone https://github.com/alejandrofdezlinares/ExamenDjango_AlejandroFernandez.git
 
 ---
 
@@ -65,11 +61,6 @@ Activar en PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-Activar en CMD:
-
-```bat
-venv\Scripts\activate.bat
-```
 
 Instalar dependencias:
 
@@ -431,24 +422,149 @@ class Taller(models.Model):
 
 Ejemplo: un taller puede tener muchos usuarios y un usuario puede apuntarse a muchos talleres.
 
+### Caso A: relación normal, sin datos adicionales
+
+**NO tienes que crear el modelo intermedio. Django crea automáticamente la tabla intermedia en la base de datos.**
+
 ```python
 class Taller(models.Model):
     nombre = models.CharField(max_length=100)
     usuarios = models.ManyToManyField(Usuario, blank=True)
 ```
 
-Django crea automáticamente una tabla intermedia. Si el enunciado exige datos propios en la relación (por ejemplo, fecha de inscripción o estado), usa `through` con un modelo intermedio:
+Con esto basta. Django crea una tabla intermedia que guarda qué usuarios están apuntados a qué talleres. No tienes que escribir esa tabla en `models.py`.
+
+Otro ejemplo del simulacro: una campaña puede tener varios productos y un producto puede pertenecer a varias campañas.
 
 ```python
-class Inscripcion(models.Model):
-    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
-    taller = models.ForeignKey(Taller, on_delete=models.CASCADE)
-    fecha = models.DateField()
-
-class Taller(models.Model):
+class Campania(models.Model):
     nombre = models.CharField(max_length=100)
-    usuarios = models.ManyToManyField(Usuario, through='Inscripcion')
+
+    productos = models.ManyToManyField(
+        Producto,
+        related_name='campanias'
+    )
 ```
+
+Desde una campaña puedes consultar sus productos:
+
+```python
+campania.productos.all()
+```
+
+Desde un producto puedes consultar sus campañas gracias a `related_name`:
+
+```python
+producto.campanias.all()
+```
+
+### Caso B: relación con datos adicionales (`through`)
+
+**SÍ tienes que crear un modelo intermedio** cuando el enunciado pide guardar información propia de la relación.
+
+Por ejemplo, una campaña tiene productos, pero además hay que guardar para cada producto de esa campaña:
+- El precio especial aplicado.
+- La fecha en la que se añadió a la campaña.
+
+Esos datos no pertenecen solamente a `Campania` ni solamente a `Producto`: pertenecen a la relación entre ambos. Por eso se crea una tercera clase.
+
+#### 1. En `Campania`, declarar el ManyToMany con `through`
+
+```python
+class Campania(models.Model):
+    nombre = models.CharField(max_length=100, unique=True)
+
+    productos = models.ManyToManyField(
+        Producto,
+        through='CampaniaProducto',
+        related_name='campanias'
+    )
+```
+
+`through='CampaniaProducto'` le indica a Django que utilice nuestra clase `CampaniaProducto` como tabla intermedia, en lugar de crear una tabla automática.
+
+#### 2. Crear el modelo intermedio
+
+```python
+class CampaniaProducto(models.Model):
+    campania = models.ForeignKey(
+        Campania,
+        on_delete=models.CASCADE
+    )
+
+    producto = models.ForeignKey(
+        Producto,
+        on_delete=models.CASCADE
+    )
+
+    precio_especial = models.DecimalField(
+        max_digits=8,
+        decimal_places=2
+    )
+
+    fecha_adicion = models.DateField()
+
+    def __str__(self):
+        return self.producto.nombre
+```
+
+La clase intermedia siempre necesita las dos `ForeignKey` para conectar los modelos. Después añades los campos extra que pida el enunciado, como `precio_especial`, `fecha_adicion`, `estado`, etc.
+
+**Importante:** en este ejemplo, `CampaniaProducto` se escribe después de `Campania`. Se puede usar `through='CampaniaProducto'` como texto aunque la clase se defina más abajo.
+
+#### 3. Añadir una relación con sus datos adicionales
+
+Como la relación tiene campos propios, crea el registro del modelo intermedio:
+
+```python
+CampaniaProducto.objects.create(
+    campania=campania,
+    producto=producto,
+    precio_especial=19.99,
+    fecha_adicion='2026-12-09'
+)
+```
+
+No basta con `campania.productos.add(producto)` si necesitas indicar también esos datos adicionales.
+
+#### 4. Consultar las relaciones
+
+```python
+# Productos de una campaña
+campania.productos.all()
+
+# Campañas de un producto
+producto.campanias.all()
+
+# Datos adicionales guardados en la relación
+CampaniaProducto.objects.filter(campania=campania)
+```
+
+#### 5. Cómo entender la tabla intermedia
+
+| Campo de `CampaniaProducto` | Para qué sirve |
+|---|---|
+| `campania` | `ForeignKey` que indica a qué campaña pertenece la relación. |
+| `producto` | `ForeignKey` que indica qué producto está relacionado. |
+| `precio_especial` | Dato adicional de esa relación. |
+| `fecha_adicion` | Otro dato adicional de esa relación. |
+
+### Regla rápida para el examen
+
+| Lo que dice el enunciado | Qué tienes que hacer |
+|---|---|
+| Un taller tiene muchos usuarios y viceversa. No pide más información. | `ManyToManyField()` normal. Django crea la tabla intermedia automáticamente. |
+| Una campaña tiene varios productos y viceversa. No pide más información. | `ManyToManyField()` normal. |
+| Una campaña tiene productos y pide guardar un precio especial para cada producto. | Modelo intermedio con dos `ForeignKey`, campo `precio_especial` y `through`. |
+| Una inscripción relaciona usuario y taller y pide fecha o estado. | Modelo intermedio con dos `ForeignKey`, campos extra y `through`. |
+
+**Truco para decidir:** pregúntate si el dato adicional pertenece a uno de los modelos o a la relación entre los dos.
+
+- Si el dato pertenece al producto (por ejemplo, su precio normal), va en `Producto`.
+- Si el dato pertenece a la campaña (por ejemplo, su nombre), va en `Campania`.
+- Si el dato cambia según la pareja campaña-producto (por ejemplo, el precio especial de ese producto en esa campaña), va en el modelo intermedio.
+
+**No crees un modelo intermedio por costumbre.** Si no piden campos adicionales en la relación, utiliza directamente `ManyToManyField()`. La tabla intermedia existe igualmente, pero Django la gestiona automáticamente.
 
 ## 7.3. `OneToOneField`: uno a uno (1:1)
 
