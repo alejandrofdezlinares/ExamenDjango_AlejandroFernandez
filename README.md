@@ -1,8 +1,4 @@
-# MANUAL DE EXAMEN DJANGO — GUÍA POR PASOS
-
-Este documento está pensado para **hacer el examen siguiendo un orden y utilizando principalmente `RestriccionEnModels`**. La idea es definir las reglas de los datos en `models.py` y utilizar `forms.py` para construir los formularios, configurar widgets y desplegables, y validar los filtros de búsqueda cuando corresponda.
-
-Los ejemplos completos están en `Ejemplos/`. Cuando una explicación te indique un archivo, ábrelo para ver la implementación real. No copies un proyecto entero sin adaptar: conserva los nombres y requisitos exactos del enunciado.
+La carpeta de ejemplos no es parte del examen
 
 ## ÍNDICE
 
