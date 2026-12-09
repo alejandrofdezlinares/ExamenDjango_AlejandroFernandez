@@ -1,4 +1,4 @@
-Git clone
+Git clone https://github.com/alejandrofdezlinares/ExamenDjango_AlejandroFernandez.git
 
 ---
 
