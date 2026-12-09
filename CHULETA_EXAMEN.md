@@ -2,6 +2,48 @@ Git clone https://github.com/alejandrofdezlinares/ExamenDjango_AlejandroFernande
 
 ---
 
+# ÍNDICE
+
+Usa este índice para ir directamente al apartado que necesitas. **La chuleta original se mantiene completa; este índice solo se ha añadido al principio.**
+
+1. [Orden de trabajo en el examen](#1-orden-de-trabajo-en-el-examen)
+2. [Preparar el proyecto y el entorno](#2-preparar-el-proyecto-y-el-entorno)
+   - [Abrir la carpeta y activar el entorno](#21-abrir-la-carpeta-correcta)
+   - [No crear otro proyecto](#23-no-crear-otro-proyecto-innecesariamente)
+3. [Entender proyecto, aplicación y modelo](#3-entender-los-nombres-proyecto-aplicación-y-modelo)
+4. [Cambiar el nombre de la aplicación](#4-si-hay-que-cambiar-el-nombre-de-la-aplicación)
+5. [Leer el enunciado](#5-leer-el-enunciado-antes-de-programar)
+6. [Modelos y tipos de campos](#6-modelos-modelspy)
+7. [Relaciones entre modelos](#7-relaciones-entre-modelos)
+   - [ForeignKey: muchos a uno](#71-foreignkey-muchos-a-uno-n1)
+   - [ManyToMany normal o con through](#72-manytomanyfield-muchos-a-muchos-nm)
+   - [OneToOneField: uno a uno](#73-onetoonefield-uno-a-uno-11)
+   - [on_delete y cómo elegir la relación](#74-on_delete)
+8. [Validaciones: dónde y cómo hacerlas](#8-validaciones-qué-poner-y-dónde)
+   - [Validadores de campos y clean()](#82-validadores-de-un-campo-en-modelspy)
+   - [Validaciones en formularios](#84-validar-en-formspy-un-campo)
+   - [Cuándo se ejecutan](#87-cuándo-se-ejecutan-estas-validaciones)
+9. [Formularios: forms.py](#9-formularios-formspy)
+10. [Vistas: views.py](#10-vistas-viewspy)
+    - [Plantilla CRUD](#101-plantilla-crud)
+    - [Qué hace cada parte](#102-qué-significa-cada-parte)
+    - [Mostrar relaciones en vistas y HTML](#103-mostrar-relaciones-en-las-vistas-y-en-html)
+11. [Búsqueda avanzada y filtros combinados](#11-búsqueda-avanzada)
+12. [URLs](#12-urls)
+13. [Plantillas HTML](#13-plantillas-html)
+14. [Administrador de Django](#14-administrador-de-django)
+15. [Base de datos y migraciones](#15-base-de-datos-y-migraciones)
+16. [Fixtures: cargar y exportar datos](#16-fixtures-cargar-y-exportar-datos)
+17. [Arrancar y probar el proyecto](#17-arrancar-y-probar)
+18. [Git y entrega](#18-git-y-entrega)
+19. [Modificar y eliminar productos](#19-requisito-específico-modificar-y-eliminar-productos)
+20. [Archivo .gitignore](#20-archivo-gitignore)
+21. [Git Flow: ramas feature](#21-git-flow-ramas-feature)
+22. [Chuleta rápida de comandos](#22-chuleta-rápida-de-comandos)
+23. [Recordatorios para no perder tiempo](#23-recordatorios-para-no-perder-tiempo)
+
+---
+
 # 1. ORDEN DE TRABAJO EN EL EXAMEN
 
 Sigue este orden para no olvidarte de nada:
@@ -410,13 +452,36 @@ class Taller(models.Model):
     nombre = models.CharField(max_length=100)
     categoria = models.ForeignKey(
         Categoria,
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
+        related_name='talleres'
     )
 ```
 
 - Un taller tiene una categoría.
 - Una categoría puede tener muchos talleres.
 - Se declara una sola vez.
+- Añade `related_name` para elegir cómo acceder a los objetos relacionados desde el otro modelo.
+
+Ejemplo:
+
+```python
+class Taller(models.Model):
+    nombre = models.CharField(max_length=100)
+    categoria = models.ForeignKey(
+        Categoria,
+        on_delete=models.CASCADE,
+        related_name='talleres'
+    )
+```
+
+Consultas:
+```python
+# Desde un taller: obtener su categoría
+taller.categoria
+
+# Desde una categoría: obtener sus talleres
+categoria.talleres.all()
+```
 
 ## 7.2. `ManyToManyField`: muchos a muchos (N:M)
 
@@ -429,10 +494,23 @@ Ejemplo: un taller puede tener muchos usuarios y un usuario puede apuntarse a mu
 ```python
 class Taller(models.Model):
     nombre = models.CharField(max_length=100)
-    usuarios = models.ManyToManyField(Usuario, blank=True)
+    usuarios = models.ManyToManyField(
+        Usuario,
+        blank=True,
+        related_name='talleres'
+    )
 ```
 
 Con esto basta. Django crea una tabla intermedia que guarda qué usuarios están apuntados a qué talleres. No tienes que escribir esa tabla en `models.py`.
+
+- `usuarios`: permite consultar los usuarios desde un taller.
+- `related_name='talleres'`: permite consultar los talleres desde un usuario.
+
+Consulta:
+```python
+taller.usuarios.all()
+usuario.talleres.all()
+```
 
 Otro ejemplo del simulacro: una campaña puede tener varios productos y un producto puede pertenecer a varias campañas.
 
@@ -489,12 +567,14 @@ class Campania(models.Model):
 class CampaniaProducto(models.Model):
     campania = models.ForeignKey(
         Campania,
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
+        related_name='productos_intermedios'
     )
 
     producto = models.ForeignKey(
         Producto,
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
+        related_name='campanias_intermedias'
     )
 
     precio_especial = models.DecimalField(
@@ -572,7 +652,11 @@ Ejemplo: cada usuario tiene un único perfil y cada perfil pertenece a un usuari
 
 ```python
 class Perfil(models.Model):
-    usuario = models.OneToOneField(Usuario, on_delete=models.CASCADE)
+    usuario = models.OneToOneField(
+        Usuario,
+        on_delete=models.CASCADE,
+        related_name='perfil'
+    )
     biografia = models.TextField(blank=True)
 ```
 
@@ -581,6 +665,8 @@ class Perfil(models.Model):
 - `models.CASCADE`: al borrar el objeto relacionado, borra los dependientes.
 - `models.PROTECT`: impide borrar el objeto si tiene relacionados.
 - `models.SET_NULL`: pone la relación a `NULL` (requiere `null=True`).
+
+**Usa `related_name` en las relaciones siempre que tenga sentido**, también en `ForeignKey`, `ManyToManyField` y `OneToOneField`. Así decides el nombre de acceso inverso y evitas depender de nombres automáticos como `taller_set`.
 
 ## 7.5. Traducción rápida del enunciado
 
@@ -1027,6 +1113,138 @@ Si cambiaste el nombre de la aplicación a `talleres`, cambia también las rutas
 - `redirect('listar')`: redirige a la ruta llamada `listar`.
 - `get_object_or_404()`: obtiene el objeto o devuelve error 404 si no existe.
 - `render()`: muestra una plantilla HTML.
+
+## 10.3. Mostrar relaciones en las vistas y en HTML
+
+**Para mostrar objetos relacionados, normalmente no necesitas una vista distinta.** Recuperas el objeto o listado en la vista, lo envías en el diccionario de `render()` y recorres la relación en la plantilla.
+
+### A) Mostrar el nombre de una ForeignKey
+
+Ejemplo: cada taller pertenece a una categoría.
+
+En `views.py`:
+
+```python
+def listar(request):
+    talleres = Taller.objects.all()
+
+    return render(request, 'principal/listar.html', {
+        'talleres': talleres
+    })
+```
+
+En `listar.html`:
+
+```html
+{% for taller in talleres %}
+    <p>{{ taller.nombre }}</p>
+    <p>Categoría: {{ taller.categoria.nombre }}</p>
+{% endfor %}
+```
+
+- `taller.categoria`: obtiene la categoría relacionada.
+- `.nombre`: muestra el nombre de esa categoría.
+
+### B) Mostrar los objetos de una ManyToManyField
+
+Ejemplo: un taller tiene muchos usuarios.
+
+En `views.py`:
+
+```python
+def listar(request):
+    talleres = Taller.objects.all()
+
+    return render(request, 'principal/listar.html', {
+        'talleres': talleres
+    })
+```
+
+En `listar.html`:
+
+```html
+{% for taller in talleres %}
+    <h3>{{ taller.nombre }}</h3>
+
+    {% for usuario in taller.usuarios.all %}
+        <p>{{ usuario.nombre }}</p>
+    {% empty %}
+        <p>No hay usuarios apuntados.</p>
+    {% endfor %}
+{% endfor %}
+```
+
+- `taller.usuarios.all`: obtiene todos los usuarios relacionados con ese taller.
+- El segundo `for` recorre esos usuarios.
+- `{% empty %}` muestra un mensaje si no hay ninguno.
+
+### C) Consultar en sentido inverso usando `related_name`
+
+Si en el modelo escribiste:
+
+```python
+usuarios = models.ManyToManyField(
+    Usuario,
+    related_name='talleres'
+)
+```
+
+Puedes consultar los talleres desde un usuario:
+
+```python
+usuario.talleres.all()
+```
+
+Y mostrarlo en una plantilla si envías el usuario desde la vista:
+
+```python
+def detalle_usuario(request, id):
+    usuario = get_object_or_404(Usuario, id=id)
+
+    return render(request, 'principal/usuario.html', {
+        'usuario': usuario
+    })
+```
+
+```html
+<h2>{{ usuario.nombre }}</h2>
+
+{% for taller in usuario.talleres.all %}
+    <p>{{ taller.nombre }}</p>
+{% empty %}
+    <p>Este usuario no está apuntado a ningún taller.</p>
+{% endfor %}
+```
+
+### D) Mostrar las relaciones de un objeto concreto
+
+Para mostrar una página de detalle, recupera el objeto por su `id` y pásalo a la plantilla:
+
+```python
+def detalle_taller(request, id):
+    taller = get_object_or_404(Taller, id=id)
+
+    return render(request, 'principal/detalle.html', {
+        'taller': taller
+    })
+```
+
+En el HTML puedes usar tanto sus campos como sus relaciones:
+
+```html
+<h2>{{ taller.nombre }}</h2>
+<p>Categoría: {{ taller.categoria.nombre }}</p>
+
+{% for usuario in taller.usuarios.all %}
+    <p>{{ usuario.nombre }}</p>
+{% endfor %}
+```
+
+**Idea para el examen:**
+1. En el modelo declaras la relación y su `related_name`.
+2. En la vista recuperas el objeto o listado.
+3. En `render()` lo envías a la plantilla mediante un diccionario.
+4. En HTML accedes a la relación con `objeto.campo_relacion` (ForeignKey) o `objeto.relacion.all` (ManyToMany).
 
 # 11. BÚSQUEDA AVANZADA
 
