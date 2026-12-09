@@ -1,0 +1,10 @@
+<!-- Hereda la plantilla base. -->
+{% extends "tienda/base.html" %}
+{% block contenido %}
+<h1>Eliminar producto {{ producto.nombre }}</h1>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar producto</button>
+</form>
+<a href="{% url 'productos_lista' %}">Cancelar</a>
+{% endblock %}

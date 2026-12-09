@@ -1,0 +1,82 @@
+[
+  {
+    "model": "tienda.usuario",
+    "pk": 1,
+    "fields": {
+      "nombre": "Ana Cliente",
+      "email": "ana@example.com"
+    }
+  },
+  {
+    "model": "tienda.usuario",
+    "pk": 2,
+    "fields": {
+      "nombre": "Luis Cliente",
+      "email": "luis@example.com"
+    }
+  },
+  {
+    "model": "tienda.promocion",
+    "pk": 1,
+    "fields": {
+      "nombre": "Primavera 10",
+      "descripcion": "Descuento de primavera para una selección de productos de la tienda durante toda la campaña de temporada.",
+      "descuento": "10.00",
+      "fecha_inicio": "2026-03-01",
+      "fecha_fin": "2026-04-30",
+      "tipo": "TEMPORADA"
+    }
+  },
+  {
+    "model": "tienda.promocion",
+    "pk": 2,
+    "fields": {
+      "nombre": "Especial 20",
+      "descripcion": "Promoción especial para clientes durante una campaña concreta de la tienda con condiciones limitadas.",
+      "descuento": "20.00",
+      "fecha_inicio": "2026-05-01",
+      "fecha_fin": "2026-06-30",
+      "tipo": "ESPECIAL"
+    }
+  },
+  {
+    "model": "tienda.producto",
+    "pk": 1,
+    "fields": {
+      "nombre": "Collar",
+      "descripcion": "Collar ajustable para perro de tamaño mediano.",
+      "precio": "12.50",
+      "promocion": 1,
+      "usuarios": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "tienda.producto",
+    "pk": 2,
+    "fields": {
+      "nombre": "Rascador",
+      "descripcion": "Rascador compacto para gatos de interior.",
+      "precio": "35.00",
+      "promocion": 2,
+      "usuarios": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "model": "tienda.producto",
+    "pk": 3,
+    "fields": {
+      "nombre": "Comedero",
+      "descripcion": "Comedero de acero inoxidable para mascotas.",
+      "precio": "8.90",
+      "promocion": null,
+      "usuarios": [
+        2
+      ]
+    }
+  }
+]

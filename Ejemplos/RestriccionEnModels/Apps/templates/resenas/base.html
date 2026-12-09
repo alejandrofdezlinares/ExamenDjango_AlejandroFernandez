@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<!-- Documento HTML5 en español. -->
+<html lang="es">
+<head>
+    <!-- Codificación de caracteres. -->
+    <meta charset="UTF-8">
+    <!-- Diseño adaptable a móviles. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Cada página hija puede cambiar el título. -->
+    <title>{% block titulo %}Reseñas de aplicaciones{% endblock %}</title>
+    <!-- Carga CSS propio. -->
+    <link rel="stylesheet" href="{% static 'resenas/css/estilos.css' %}">
+</head>
+<body>
+    <!-- Inserta la cabecera común. -->
+    {% include "resenas/header.html" %}
+    <main>
+        <!-- Muestra mensajes enviados desde las vistas. -->
+        {% if messages %}
+            {% for mensaje in messages %}
+                <p>{{ mensaje }}</p>
+            {% endfor %}
+        {% endif %}
+        <!-- Cada plantilla hija introduce aquí su contenido. -->
+        {% block contenido %}{% endblock %}
+    </main>
+    <!-- Inserta el pie de página común. -->
+    {% include "resenas/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!-- Hereda la estructura común de base.html. -->
+{% extends "intervenciones/base.html" %}
+<!-- Carga el bloque de contenido de la plantilla base. -->
+{% block contenido %}
+<!-- Título de la página. -->
+<h1>Intervenciones</h1>
+<!-- Formulario de búsqueda que envía filtros por GET. -->
+<form method="get">
+    <!-- Muestra los campos del formulario de búsqueda. -->
+    {{ formulario.as_p }}
+    <!-- Envía la búsqueda. -->
+    <button type="submit">Buscar</button>
+</form>
+<!-- Enlace para crear una nueva intervención. -->
+<a href="{% url 'crear_intervencion' %}">Nueva intervención</a>
+<!-- Recorre las intervenciones encontradas. -->
+{% for intervencion in intervenciones %}
+    <!-- Agrupa los datos de una intervención. -->
+    <article>
+        <!-- Muestra el nombre. -->
+        <h2>{{ intervencion.nombre }}</h2>
+        <!-- Muestra el animal relacionado. -->
+        <p>Animal: {{ intervencion.animal }}</p>
+        <!-- Muestra la fecha programada. -->
+        <p>Fecha: {{ intervencion.fecha_programada }}</p>
+        <!-- Muestra si está completada. -->
+        <p>Completada: {{ intervencion.completada }}</p>
+        <!-- Enlace para editar esta intervención. -->
+        <a href="{% url 'editar_intervencion' intervencion.id %}">Editar</a>
+        <!-- Enlace para abrir la confirmación de borrado. -->
+        <a href="{% url 'eliminar_intervencion' intervencion.id %}">Eliminar</a>
+    </article>
+<!-- Si no hay intervenciones, muestra este mensaje. -->
+{% empty %}
+    <!-- Mensaje para una lista vacía. -->
+    <p>No hay intervenciones.</p>
+<!-- Termina el bucle. -->
+{% endfor %}
+<!-- Termina el bloque de contenido. -->
+{% endblock %}

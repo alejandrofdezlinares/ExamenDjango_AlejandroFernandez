@@ -1,0 +1,32 @@
+<!-- Hereda la estructura común. -->
+{% extends "intervenciones/base.html" %}
+<!-- Empieza el contenido de esta página. -->
+{% block contenido %}
+<!-- Título del formulario. -->
+<h1>Formulario de intervención</h1>
+<!-- Envía los datos mediante POST para modificarlos en el servidor. -->
+<form method="post">
+    <!-- Token de seguridad obligatorio en formularios POST. -->
+    {% csrf_token %}
+    <!-- Recorre cada campo para poder mostrarlo individualmente. -->
+    {% for campo in formulario %}
+        <!-- Contenedor del campo. -->
+        <div>
+            <!-- Muestra la etiqueta del campo. -->
+            {{ campo.label_tag }}
+            <!-- Muestra el control HTML del campo. -->
+            {{ campo }}
+            <!-- Muestra la ayuda si el campo tiene texto de ayuda. -->
+            {{ campo.help_text }}
+            <!-- Muestra los errores propios de este campo. -->
+            {{ campo.errors }}
+        </div>
+    <!-- Termina el recorrido de campos. -->
+    {% endfor %}
+    <!-- Muestra errores que no pertenecen a un campo concreto. -->
+    {{ formulario.non_field_errors }}
+    <!-- Envía los datos. -->
+    <button type="submit">Guardar</button>
+</form>
+<!-- Termina el bloque. -->
+{% endblock %}

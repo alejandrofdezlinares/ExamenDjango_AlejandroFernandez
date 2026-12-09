@@ -1,0 +1,100 @@
+[
+  {
+    "model": "resenas.aplicacionmovil",
+    "pk": 1,
+    "fields": {
+      "nombre": "StudyNow",
+      "descripcion": "Aplicación para organizar apuntes y tareas de estudio.",
+      "fecha_lanzamiento": "2022-01-15",
+      "categoria": "EDUCACION"
+    }
+  },
+  {
+    "model": "resenas.aplicacionmovil",
+    "pk": 2,
+    "fields": {
+      "nombre": "FitTrack",
+      "descripcion": "Aplicación para registrar actividad física y hábitos saludables.",
+      "fecha_lanzamiento": "2021-06-10",
+      "categoria": "PRODUCTIVIDAD"
+    }
+  },
+  {
+    "model": "resenas.aplicacionmovil",
+    "pk": 3,
+    "fields": {
+      "nombre": "PixelQuest",
+      "descripcion": "Juego de aventuras con niveles y desafíos para todos los públicos.",
+      "fecha_lanzamiento": "2023-03-01",
+      "categoria": "JUEGOS"
+    }
+  },
+  {
+    "model": "resenas.usuario",
+    "pk": 1,
+    "fields": {
+      "nombre": "Alejandro",
+      "email": "alejandro@example.com"
+    }
+  },
+  {
+    "model": "resenas.usuario",
+    "pk": 2,
+    "fields": {
+      "nombre": "Lucia",
+      "email": "lucia@example.com"
+    }
+  },
+  {
+    "model": "resenas.usuario",
+    "pk": 3,
+    "fields": {
+      "nombre": "Mario",
+      "email": "mario@example.com"
+    }
+  },
+  {
+    "model": "resenas.comentario",
+    "pk": 1,
+    "fields": {
+      "aplicacion": 1,
+      "usuario": 1,
+      "texto": "La aplicación me ayuda a organizar las asignaturas y recordar las fechas de entrega de cada trabajo.",
+      "puntuacion": 5,
+      "fecha": "2024-02-10"
+    }
+  },
+  {
+    "model": "resenas.comentario",
+    "pk": 2,
+    "fields": {
+      "aplicacion": 2,
+      "usuario": 2,
+      "texto": "Tiene herramientas útiles para registrar mis entrenamientos, aunque algunas pantallas podrían ser más claras.",
+      "puntuacion": 4,
+      "fecha": "2024-03-15"
+    }
+  },
+  {
+    "model": "resenas.comentario",
+    "pk": 3,
+    "fields": {
+      "aplicacion": 3,
+      "usuario": 3,
+      "texto": "Es entretenido y tiene niveles variados, pero me gustaría que añadieran más desafíos y opciones de juego.",
+      "puntuacion": 3,
+      "fecha": "2024-04-20"
+    }
+  },
+  {
+    "model": "resenas.comentario",
+    "pk": 4,
+    "fields": {
+      "aplicacion": 1,
+      "usuario": 2,
+      "texto": "Me gusta la organización de tareas y el calendario, porque permite consultar rápidamente las próximas entregas.",
+      "puntuacion": 4,
+      "fecha": "2024-05-05"
+    }
+  }
+]

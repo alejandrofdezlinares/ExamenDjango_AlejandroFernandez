@@ -1,0 +1,7 @@
+/* Estilos sencillos propios; no se utiliza Bootstrap. */
+body { font-family: Arial, sans-serif; max-width: 1000px; margin: 30px auto; padding: 0 16px; }
+header, footer { padding: 16px; background: #eeeeee; display: flex; gap: 18px; align-items: center; }
+main { padding: 20px 0; }
+article { border: 1px solid #cccccc; padding: 12px; margin: 12px 0; }
+form div { margin: 10px 0; }
+button { padding: 7px 12px; cursor: pointer; }

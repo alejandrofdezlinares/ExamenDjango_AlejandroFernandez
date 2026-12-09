@@ -1,0 +1,11 @@
+[
+{
+    "model": "intervenciones.animal",
+    "pk": 1,
+    "fields": {
+        "nombre": "hola",
+        "fecha_nacimiento": "2026-12-07",
+        "dueno": 2
+    }
+}
+]

@@ -1,0 +1,19 @@
+<!-- Hereda la estructura base, que incluye header y footer. -->
+{% extends "tienda/base.html" %}
+<!-- Define el título de esta página. -->
+{% block titulo %}Inicio{% endblock %}
+<!-- Inserta el contenido principal. -->
+{% block contenido %}
+<h1>Proyecto de promociones</h1>
+<p>Practica el CRUD de promociones y la gestión de productos.</p>
+<!-- Botón real para crear promoción: navega mediante GET a la vista de creación. -->
+<form method="get" action="{% url 'promocion_crear' %}">
+    <button type="submit">Ir a crear promoción</button>
+</form>
+<!-- Segundo botón funcional para listar promociones, junto al de la cabecera. -->
+<form method="get" action="{% url 'promociones_lista' %}">
+    <button type="submit">Mostrar promociones</button>
+</form>
+<!-- Enlace URL para abrir la lista de productos. -->
+<a href="{% url 'productos_lista' %}">Gestionar productos</a>
+{% endblock %}

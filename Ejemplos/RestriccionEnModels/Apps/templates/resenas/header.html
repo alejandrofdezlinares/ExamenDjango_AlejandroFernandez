@@ -1,0 +1,10 @@
+<!-- Cabecera común: leer y crear comentarios mediante botones. -->
+<header>
+    <form method="get" action="{% url 'comentarios_listar' %}">
+        <button type="submit">Leer comentarios</button>
+    </form>
+    <form method="get" action="{% url 'comentarios_crear' %}">
+        <button type="submit">Crear comentario</button>
+    </form>
+    <!-- Editar y eliminar se muestran como URLs con ID en cada comentario del listado. -->
+</header>

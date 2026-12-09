@@ -1,0 +1,13 @@
+<!-- Hereda base.html. -->
+{% extends "principal/base.html" %}
+{% block titulo %}Eliminar{% endblock %}
+{% block contenido %}
+<h1>¿Eliminar {{ elemento.nombre }}?</h1>
+<!-- Confirma la eliminación mediante POST. -->
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+</form>
+<!-- Permite cancelar. -->
+<a href="{% url 'listar' %}">Cancelar</a>
+{% endblock %}

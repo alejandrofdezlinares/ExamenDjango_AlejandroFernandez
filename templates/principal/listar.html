@@ -1,0 +1,28 @@
+<!-- Hereda la estructura de base.html. -->
+{% extends "principal/base.html" %}
+{% block titulo %}Listado{% endblock %}
+{% block contenido %}
+<h1>Listado de elementos</h1>
+<!-- Búsqueda mediante GET: no modifica datos. -->
+<form method="get">
+    {{ formulario_busqueda.as_p }}
+    <button type="submit">Buscar</button>
+    <a href="{% url 'listar' %}">Limpiar</a>
+</form>
+<!-- Acceso al formulario de creación. -->
+<a href="{% url 'crear' %}">Nuevo</a>
+<!-- Recorre los registros enviados por la vista. -->
+{% for elemento in elementos %}
+    <article>
+        <h2>{{ elemento.nombre }}</h2>
+        <p>{{ elemento.descripcion }}</p>
+        <p>{{ elemento.fecha }}</p>
+        <!-- Enlace para editar el registro actual. -->
+        <a href="{% url 'editar' elemento.id %}">Editar</a>
+        <!-- Enlace para confirmar su eliminación. -->
+        <a href="{% url 'eliminar' elemento.id %}">Eliminar</a>
+    </article>
+{% empty %}
+    <p>No hay registros.</p>
+{% endfor %}
+{% endblock %}

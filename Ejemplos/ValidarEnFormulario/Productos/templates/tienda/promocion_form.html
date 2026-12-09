@@ -1,0 +1,22 @@
+<!-- Hereda la plantilla base. -->
+{% extends "tienda/base.html" %}
+{% block titulo %}Formulario de promoción{% endblock %}
+{% block contenido %}
+<h1>Formulario de promoción</h1>
+<!-- Envía los datos mediante POST. -->
+<form method="post">
+    <!-- Token CSRF obligatorio para formularios POST. -->
+    {% csrf_token %}
+    <!-- Recorre y muestra cada campo con etiqueta y errores. -->
+    {% for campo in formulario %}
+        <div>
+            {{ campo.label_tag }}
+            {{ campo }}
+            {{ campo.errors }}
+        </div>
+    {% endfor %}
+    <!-- Muestra errores generales del formulario. -->
+    {{ formulario.non_field_errors }}
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}

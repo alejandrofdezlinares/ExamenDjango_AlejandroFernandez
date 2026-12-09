@@ -1,0 +1,22 @@
+<!-- Hereda la estructura común. -->
+{% extends "resenas/base.html" %}
+{% block titulo %}Crear comentario{% endblock %}
+{% block contenido %}
+<h1>Crear comentario</h1>
+<!-- Envía el formulario mediante POST. -->
+<form method="post">
+    <!-- Token CSRF para proteger el formulario HTML. -->
+    {% csrf_token %}
+    <!-- Muestra cada campo de forma sencilla. -->
+    {% for campo in formulario %}
+        <div>
+            {{ campo.label_tag }}
+            {{ campo }}
+            {{ campo.errors }}
+        </div>
+    {% endfor %}
+    <!-- Muestra errores generales del formulario. -->
+    {{ formulario.non_field_errors }}
+    <button type="submit">Guardar comentario</button>
+</form>
+{% endblock %}

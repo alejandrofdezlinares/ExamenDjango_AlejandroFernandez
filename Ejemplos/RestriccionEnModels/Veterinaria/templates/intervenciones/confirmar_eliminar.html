@@ -1,0 +1,17 @@
+<!-- Hereda la estructura común. -->
+{% extends "intervenciones/base.html" %}
+<!-- Abre el contenido. -->
+{% block contenido %}
+<!-- Pregunta de confirmación. -->
+<h1>¿Eliminar {{ intervencion.nombre }}?</h1>
+<!-- Formulario POST para confirmar el borrado. -->
+<form method="post">
+    <!-- Token CSRF para proteger la petición. -->
+    {% csrf_token %}
+    <!-- Botón que confirma la eliminación. -->
+    <button type="submit">Sí, eliminar</button>
+</form>
+<!-- Enlace para cancelar y volver al listado. -->
+<a href="{% url 'lista_intervenciones' %}">Cancelar</a>
+<!-- Cierra el bloque. -->
+{% endblock %}

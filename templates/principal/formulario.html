@@ -1,0 +1,14 @@
+<!-- Hereda base.html. -->
+{% extends "principal/base.html" %}
+{% block titulo %}Formulario{% endblock %}
+{% block contenido %}
+<h1>Formulario</h1>
+<!-- Envía los datos al servidor mediante POST. -->
+<form method="post">
+    <!-- Token de seguridad obligatorio en formularios POST. -->
+    {% csrf_token %}
+    <!-- Muestra campos, etiquetas y errores. -->
+    {{ formulario.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}

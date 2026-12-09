@@ -1,0 +1,18 @@
+<!-- Hereda la plantilla base. -->
+{% extends "tienda/base.html" %}
+{% block titulo %}Formulario de producto{% endblock %}
+{% block contenido %}
+<h1>Formulario de producto</h1>
+<form method="post">
+    {% csrf_token %}
+    {% for campo in formulario %}
+        <div>
+            {{ campo.label_tag }}
+            {{ campo }}
+            {{ campo.errors }}
+        </div>
+    {% endfor %}
+    {{ formulario.non_field_errors }}
+    <button type="submit">Guardar producto</button>
+</form>
+{% endblock %}

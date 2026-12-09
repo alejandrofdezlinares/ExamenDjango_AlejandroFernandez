@@ -1,0 +1,42 @@
+<!-- Hereda base.html. -->
+{% extends "tienda/base.html" %}
+{% block titulo %}Productos{% endblock %}
+{% block contenido %}
+<h1>Productos y búsqueda avanzada</h1>
+<!-- Formulario GET: los filtros quedan visibles en la URL. -->
+<form method="get">
+    {% for campo in formulario %}
+        <div>
+            {{ campo.label_tag }}
+            {{ campo }}
+            {{ campo.errors }}
+        </div>
+    {% endfor %}
+    <!-- Botón que aplica los filtros. -->
+    <button type="submit">Aplicar filtros</button>
+    <!-- Enlace que limpia todos los parámetros GET. -->
+    <a href="{% url 'productos_lista' %}">Limpiar búsqueda</a>
+</form>
+<!-- Acceso adicional a creación; también está en la cabecera. -->
+<a href="{% url 'producto_crear' %}">Nuevo producto</a>
+{% for producto in productos %}
+    <article>
+        <h2>{{ producto.nombre }}</h2>
+        <p>{{ producto.descripcion }}</p>
+        <p>Precio: {{ producto.precio }} €</p>
+        <p>Promoción:
+            {% if producto.promocion %}
+                {{ producto.promocion.nombre }} ({{ producto.promocion.descuento }} %)
+            {% else %}
+                Sin promoción
+            {% endif %}
+        </p>
+        <!-- Editar mediante URL con el ID del producto. -->
+        <a href="{% url 'producto_editar' producto.id %}">Editar</a>
+        <!-- Eliminar mediante URL con el ID del producto. -->
+        <a href="{% url 'producto_eliminar' producto.id %}">Eliminar</a>
+    </article>
+{% empty %}
+    <p>No hay productos que coincidan con la búsqueda.</p>
+{% endfor %}
+{% endblock %}

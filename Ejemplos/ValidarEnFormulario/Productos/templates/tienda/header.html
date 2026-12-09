@@ -1,0 +1,24 @@
+<!-- Cabecera común: accesos CRUD de productos y promociones. -->
+<header>
+    <a href="{% url 'inicio' %}">Inicio</a>
+
+    <!-- PRODUCTOS: leer y crear se abren mediante botones. -->
+    <form method="get" action="{% url 'productos_lista' %}">
+        <button type="submit">Leer productos</button>
+    </form>
+    <form method="get" action="{% url 'producto_crear' %}">
+        <button type="submit">Crear producto</button>
+    </form>
+
+    <!-- PROMOCIONES: leer y crear se abren mediante botones. -->
+    <form method="get" action="{% url 'promociones_lista' %}">
+        <button type="submit">Leer promociones</button>
+    </form>
+    <form method="get" action="{% url 'promocion_crear' %}">
+        <button type="submit">Crear promoción</button>
+    </form>
+
+    <!-- Editar y eliminar son URLs con el ID de cada registro.
+         Por eso aparecen junto a cada producto/promoción en sus listados,
+         donde Django ya conoce el identificador que debe incluir en la URL. -->
+</header>

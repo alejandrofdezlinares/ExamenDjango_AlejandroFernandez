@@ -1,0 +1,11 @@
+<!-- Hereda la estructura común. -->
+{% extends "tienda/base.html" %}
+{% block contenido %}
+<h1>Eliminar promoción {{ promocion.nombre }}</h1>
+<!-- Confirma la eliminación mediante POST, no mediante GET. -->
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+</form>
+<a href="{% url 'promociones_lista' %}">Cancelar</a>
+{% endblock %}

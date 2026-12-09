@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<!-- Documento HTML5 en español. -->
+<html lang="es">
+<head>
+    <!-- Codificación para caracteres españoles. -->
+    <meta charset="UTF-8">
+    <!-- Adaptación a móviles. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título modificable desde las plantillas hijas. -->
+    <title>{% block titulo %}Tienda Django{% endblock %}</title>
+    <!-- Carga la hoja de estilos propia, sin Bootstrap. -->
+    <link rel="stylesheet" href="{% static 'tienda/css/estilos.css' %}">
+</head>
+<body>
+    <!-- Inserta la cabecera común. -->
+    {% include "tienda/header.html" %}
+    <!-- Zona que cambia en cada página hija. -->
+    <main>
+        <!-- Muestra mensajes enviados desde las vistas. -->
+        {% if messages %}
+            <!-- Recorre los mensajes. -->
+            {% for mensaje in messages %}
+                <!-- Imprime cada mensaje. -->
+                <p>{{ mensaje }}</p>
+            {% endfor %}
+        {% endif %}
+        <!-- Contenido específico de cada página. -->
+        {% block contenido %}{% endblock %}
+    </main>
+    <!-- Inserta el pie común. -->
+    {% include "tienda/footer.html" %}
+</body>
+</html>

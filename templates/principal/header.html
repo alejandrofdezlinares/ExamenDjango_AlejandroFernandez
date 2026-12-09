@@ -1,0 +1,10 @@
+<!-- Cabecera compartida: leer y crear mediante botones. -->
+<header>
+    <form method="get" action="{% url 'listar' %}">
+        <button type="submit">Leer registros</button>
+    </form>
+    <form method="get" action="{% url 'crear' %}">
+        <button type="submit">Crear registro</button>
+    </form>
+    <!-- Editar y eliminar son enlaces URL con ID y aparecen en cada fila del listado. -->
+</header>

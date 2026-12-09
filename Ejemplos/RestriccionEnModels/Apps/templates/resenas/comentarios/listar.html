@@ -1,0 +1,37 @@
+<!-- Hereda la estructura base. -->
+{% extends "resenas/base.html" %}
+{% block titulo %}Listado de comentarios{% endblock %}
+{% block contenido %}
+<h1>Comentarios</h1>
+<!-- Formulario GET para realizar búsquedas sin modificar datos. -->
+<form method="get">
+    <!-- Recorre los filtros y muestra etiqueta, campo y errores. -->
+    {% for campo in formulario %}
+        <div>
+            {{ campo.label_tag }}
+            {{ campo }}
+            {{ campo.errors }}
+        </div>
+    {% endfor %}
+    <!-- Envía los filtros. -->
+    <button type="submit">Buscar</button>
+    <!-- Limpia los parámetros GET volviendo a la misma ruta sin filtros. -->
+    <a href="{% url 'comentarios_listar' %}">Limpiar</a>
+</form>
+<!-- Recorre los comentarios encontrados. -->
+{% for comentario in comentarios %}
+    <article>
+        <h2>{{ comentario.aplicacion.nombre }}</h2>
+        <p>{{ comentario.usuario.nombre }}</p>
+        <p>{{ comentario.texto }}</p>
+        <p>Puntuación: {{ comentario.puntuacion }}/5</p>
+        <p>Fecha: {{ comentario.fecha }}</p>
+        <!-- Enlace URL para editar por ID. -->
+        <a href="{% url 'comentarios_editar' comentario.id %}">Editar</a>
+        <!-- Enlace URL para abrir confirmación de borrado. -->
+        <a href="{% url 'comentarios_eliminar' comentario.id %}">Eliminar</a>
+    </article>
+{% empty %}
+    <p>No hay comentarios que mostrar.</p>
+{% endfor %}
+{% endblock %}

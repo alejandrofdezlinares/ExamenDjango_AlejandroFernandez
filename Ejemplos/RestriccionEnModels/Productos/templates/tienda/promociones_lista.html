@@ -1,0 +1,26 @@
+<!-- Hereda la plantilla base. -->
+{% extends "tienda/base.html" %}
+{% block titulo %}Promociones{% endblock %}
+{% block contenido %}
+<h1>Listado de promociones</h1>
+<!-- Acceso adicional a creación; también está en la cabecera. -->
+<form method="get" action="{% url 'promocion_crear' %}">
+    <button type="submit">Crear promoción</button>
+</form>
+<!-- Recorre las promociones recibidas desde la vista. -->
+{% for promocion in promociones %}
+    <article>
+        <h2>{{ promocion.nombre }}</h2>
+        <p>{{ promocion.descripcion }}</p>
+        <p>Descuento: {{ promocion.descuento }} %</p>
+        <p>Desde {{ promocion.fecha_inicio }} hasta {{ promocion.fecha_fin }}</p>
+        <p>Tipo: {{ promocion.get_tipo_display }}</p>
+        <!-- Editar se abre mediante URL con el ID. -->
+        <a href="{% url 'promocion_editar' promocion.id %}">Editar</a>
+        <!-- Eliminar se abre mediante URL con el ID. -->
+        <a href="{% url 'promocion_eliminar' promocion.id %}">Eliminar</a>
+    </article>
+{% empty %}
+    <p>No hay promociones todavía.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<!-- Documento HTML5 en español. -->
+<html lang="es">
+<head>
+    <!-- Codificación de caracteres. -->
+    <meta charset="UTF-8">
+    <!-- Adaptación a móviles. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bloque para cambiar el título desde otras plantillas. -->
+    <title>{% block titulo %}Proyecto examen{% endblock %}</title>
+    <!-- Hoja de estilos propia. -->
+    <link rel="stylesheet" href="{% static 'principal/css/estilos.css' %}">
+</head>
+<body>
+    <!-- Incluye la cabecera común. -->
+    {% include "principal/header.html" %}
+    <main>
+        <!-- Aquí se coloca el contenido de cada página. -->
+        {% block contenido %}{% endblock %}
+    </main>
+    <!-- Incluye el pie común. -->
+    {% include "principal/footer.html" %}
+</body>
+</html>

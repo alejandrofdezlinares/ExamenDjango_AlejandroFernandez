@@ -1,0 +1,5 @@
+/* Estilos mínimos propios, sin Bootstrap. */
+body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 16px; }
+header, footer { padding: 14px; background: #eeeeee; display: flex; gap: 18px; }
+main { padding: 20px 0; }
+article { border: 1px solid #cccccc; padding: 12px; margin: 12px 0; }

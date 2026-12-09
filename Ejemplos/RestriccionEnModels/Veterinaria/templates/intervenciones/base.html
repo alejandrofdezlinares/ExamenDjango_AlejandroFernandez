@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Declara que el documento utiliza HTML5. -->
+<html lang="es">
+<!-- Abre la cabecera del documento. -->
+<head>
+    <!-- Define la codificación de caracteres. -->
+    <meta charset="UTF-8">
+    <!-- Hace que la página se adapte a pantallas pequeñas. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Permite que cada página cambie el título. -->
+    <title>{% block titulo %}Intervenciones{% endblock %}</title>
+</head>
+<!-- Abre el contenido visible de la página. -->
+<body>
+    <!-- Cabecera común: leer y crear mediante botones. -->
+    <header>
+        <form method="get" action="{% url 'lista_intervenciones' %}">
+            <button type="submit">Leer intervenciones</button>
+        </form>
+        <form method="get" action="{% url 'crear_intervencion' %}">
+            <button type="submit">Crear intervención</button>
+        </form>
+        <!-- Editar y eliminar se muestran como URLs con ID en cada intervención del listado. -->
+    </header>
+    <!-- Zona que cada plantilla hija sustituye. -->
+    <main>
+        <!-- Bloque principal de contenido. -->
+        {% block contenido %}{% endblock %}
+    </main>
+    <!-- Pie común de todas las páginas. -->
+    <footer>
+        <!-- Texto del pie de página. -->
+        <p>Práctica de formularios Django</p>
+    </footer>
+</body>
+</html>

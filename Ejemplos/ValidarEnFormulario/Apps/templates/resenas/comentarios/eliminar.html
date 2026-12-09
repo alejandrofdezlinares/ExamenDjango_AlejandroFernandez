@@ -1,0 +1,14 @@
+<!-- Hereda la plantilla base. -->
+{% extends "resenas/base.html" %}
+{% block titulo %}Eliminar comentario{% endblock %}
+{% block contenido %}
+<h1>¿Eliminar este comentario?</h1>
+<p>{{ comentario.texto }}</p>
+<!-- La eliminación se confirma mediante POST. -->
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+</form>
+<!-- Permite cancelar la operación. -->
+<a href="{% url 'comentarios_listar' %}">Cancelar</a>
+{% endblock %}
