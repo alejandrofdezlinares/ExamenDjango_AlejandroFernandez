@@ -61,11 +61,6 @@ Activar en PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-Activar en CMD:
-
-```bat
-venv\Scripts\activate.bat
-```
 
 Instalar dependencias:
 
